@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对白声轨使用手册 · SillyTavern 多角色配音</title>
+<meta name="description" content="对白声轨独立扩展的安装与更新、Fish Audio 和 OpenRouter 连接、角色音色、Drama 3 提示词、播放、缓存及常见问题。">
+<meta name="referrer" content="no-referrer">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('dt-guide-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<style>
+:root{--bg:#fff;--sub:#f8fafb;--ink:#142b35;--muted:#5a6d77;--line:#e2e9eb;--teal:#047e71;--hover:#edf4f4;--tint:#ddf5ee;--text:#334954;--bar:72px;--side:246px;--alert:#fffaee;--warn:#8d5d15;color-scheme:light}
+:root[data-mode=dark]{--bg:#111b23;--sub:#15212a;--ink:#eff8fa;--muted:#a4bac4;--line:#2c404c;--teal:#63deca;--hover:#213641;--tint:#183f40;--text:#d0e0e7;--alert:#312d21;--warn:#ffce87;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;font:15px/1.7 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}a{color:var(--teal);text-decoration:none}a,button{touch-action:manipulation}button,input{font:inherit;color:inherit;border:0;background:none;padding:0}button,summary{cursor:pointer}svg{display:block}i{display:inline-flex;flex:none;align-items:center}i svg{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}a,button,summary{transition:border-color .16s}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #3bbfac;outline-offset:2px}button:disabled{cursor:default}h1,h2,h3,h4,strong{color:var(--ink)}h1,h2,h3,p{margin:0}h1,h2,h3,h4{line-height:1.4}h1{font-size:32px;letter-spacing:-.025em}h2{font-size:24px}header{position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}.wrap{max-width:1512px;margin:auto}.bar,.brand,.tools,.openSearch,.tools>a,.pill,.sectionTitle,.links a,.stepTop,.copy,.copy button,.row,.bottom a,.jump,.foot,.mark{display:flex;align-items:center}.bar{height:var(--bar);padding:0 36px;gap:28px}.brand{color:var(--ink);font-weight:750;letter-spacing:.02em;font-size:21px;gap:11px;white-space:nowrap}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#20bfa3,#007e73);display:grid;place-items:center;color:white;box-shadow:inset 0 1px 1px #ffffff52}.version{font:600 12px/21px "Segoe UI",sans-serif;letter-spacing:.01em;padding:0 8px;border-radius:6px;background:var(--tint);color:var(--teal)}.openSearch{margin-left:auto;width:clamp(242px,25vw,375px);background:var(--sub);border:1px solid var(--line);height:39px;padding:0 11px;gap:10px;border-radius:10px;color:var(--muted);font-size:14px;text-align:left}.openSearch:hover,.links a:hover,.copy:hover{border-color:var(--teal)}kbd{margin-left:auto;font-family:inherit;font-size:12px;line-height:20px;border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:0 6px;white-space:nowrap}.tools{gap:21px;font-size:14px;font-weight:600}.tools>a{gap:7px;color:var(--ink)}.tools>a:hover,.tool:hover{color:var(--teal)}.tools .primary{padding:8px 16px;color:#fff;background:#048678;border-radius:9px;white-space:nowrap}.tools .primary:hover{color:#fff;background:#056c64}.tool{display:grid;place-items:center;width:35px;height:38px;border-radius:8px;font-size:17px}.tool:hover{background:var(--hover)}#menu,.mobile{display:none}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}aside{position:sticky;top:calc(var(--bar) + 1px);height:calc(100dvh - var(--bar) - 1px);overflow:auto;border-right:1px solid var(--line);background:var(--sub);padding:24px 18px 46px 24px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}aside h3{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;margin:26px 14px 9px}aside h3:first-child{margin-top:4px}aside a{position:relative;display:flex;align-items:center;gap:12px;min-height:39px;color:var(--text);font-size:14px;padding:6px 14px;border-radius:8px;margin:2px 0}aside i{color:var(--muted)}aside a:hover{background:var(--hover)}aside a[aria-current]{background:var(--tint);color:var(--teal);font-weight:650}aside a[aria-current] i{color:inherit}aside a[aria-current]:after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;margin-left:auto}
+main{width:100%;max-width:1112px;margin:0 auto;padding:36px clamp(32px,4.25vw,76px) 28px;min-width:0}article{display:none;color:var(--text);font-size:16px;line-height:1.95;overflow-wrap:anywhere}article.current{display:block}article:not(#home){max-width:860px;margin:auto}article:not(#home) h1{margin-bottom:26px}article h2{margin:34px 0 16px}article h3{margin:28px 0 12px;font-size:20px}article h4{margin:22px 0 8px}article p{margin:14px 0}article ul,article ol{padding-left:1.55em;margin:14px 0}article li{margin:11px 0;padding-left:5px}li::marker{color:var(--teal);font-weight:650}article a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}.crumb,.foot{color:var(--muted);font-size:14px}.crumb{margin:3px 0 22px;word-spacing:6px}code{background:var(--hover);font: .89em/1.75 Consolas,monospace;border-radius:5px;padding:3px 5px;color:var(--ink);white-space:normal}.table{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0}table{border-collapse:collapse;font-size:14px;line-height:1.8;width:100%}td,th{padding:12px 16px;text-align:left;vertical-align:top}td{border-top:1px solid var(--line)}td:first-child{min-width:105px;color:var(--ink);font-weight:600}th{background:var(--sub)}.service{display:flex;gap:12px 28px;flex-wrap:wrap;margin-bottom:15px;font-size:15px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-height:212px;padding:34px 40px;border-radius:20px;background:linear-gradient(108deg,#e9f8f3,#d8f6ef 65%,#c8efe9);color:#365963}.hero h1{font-size:clamp(30px,3.05vw,42px);letter-spacing:.015em;font-weight:770;color:#103639;margin:10px 0 8px}.hero p{font-size:15px;margin:0;max-width:61%;line-height:1.8}.mark{color:#067c70;gap:8px;font-size:13px;letter-spacing:.04em;font-weight:650}.mark i{font-size:17px}.art{position:absolute;right:0;top:0;width:49%;height:100%;z-index:-1}.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(#11968030 1px,transparent 1.2px) 0 0/15px 15px;mask-image:linear-gradient(90deg,transparent 35%,#000)}[data-mode=dark] .hero{background:linear-gradient(115deg,#163238,#15504e);color:#b4dcd9}[data-mode=dark] .hero h1{color:#edfffa}[data-mode=dark] .mark{color:#72e2cc}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:21px 0 37px}.links a{border-radius:13px;border:1px solid var(--line);padding:17px 16px;gap:12px;color:var(--ink);font-size:15px;font-weight:620;line-height:1.4;box-shadow:0 2px 3px #0f303503}.links a:hover{text-decoration:none;background:var(--sub)}.links i:first-child{justify-content:center;width:37px;height:37px;border-radius:10px;background:#e0f7ef;color:#00866f;font-size:17px}.links a:nth-child(2) i:first-child{background:#e9efff;color:#456cd6}.links a:nth-child(3) i:first-child{background:#f2ebff;color:#8456cd}.links a:nth-child(4) i:first-child{background:#fff0dd;color:#b7761a}.links i:last-child{margin-left:auto;color:var(--muted);font-size:13px}[data-mode=dark] .links i:first-child{filter:brightness(.82)}
+.sectionTitle{gap:10px;margin-bottom:21px;padding-bottom:14px;border-bottom:1px solid var(--line)}.sectionTitle h2{margin:0;font-size:25px}.sectionTitle i{font-size:19px;color:var(--teal)}.steps{counter-reset:step}.step{position:relative;padding:0 0 25px 47px}.step:not(:last-child):before{content:"";position:absolute;top:32px;bottom:5px;left:15px;width:1px;background:var(--line)}.step h3{margin:0 0 7px;font-size:18px;line-height:30px}.step h3:before{counter-increment:step;content:counter(step);position:absolute;top:0;left:0;text-align:center;color:var(--teal);font:700 15px/30px "Segoe UI",sans-serif;background:var(--tint);border-radius:50%;width:30px;height:30px}.step p{font-size:15px;margin:6px 0;line-height:1.85}.copy{gap:12px;justify-content:space-between;padding:10px 13px 10px 18px;border-radius:10px;background:var(--sub);border:1px solid var(--line);margin:13px 0}.copy code{background:none;padding:0;font-size:14px;user-select:all}.copy button{font-weight:600;color:var(--teal);font-size:14px;gap:6px;flex:none;padding:3px 8px;border-radius:6px}.copy button:hover{background:var(--tint)}.notice{display:flex;gap:10px;color:var(--warn);background:var(--alert);padding:13px 16px;font-size:14px;line-height:1.85;border-radius:10px;margin:14px 0 4px}.notice i{align-self:flex-start;margin-top:4px}.jump{gap:5px;font-size:14px;font-weight:600;width:fit-content;margin:9px 0}.bottom,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin:26px auto 0;padding:24px 0 8px;max-width:860px}.bottom a{gap:8px;font-size:15px;font-weight:600}.bottom a:last-child{margin-left:auto}.foot{font-size:13px;color:var(--muted);border:0;padding:0;flex-wrap:wrap}.foot a{color:var(--muted)}details{border-bottom:1px solid var(--line);padding:15px 0}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:630;color:var(--ink)}summary::-webkit-details-marker{display:none}summary:hover{color:var(--teal)}summary:after{content:"+";color:var(--teal);font:normal 24px/1 sans-serif}details[open]>summary:after{content:"−"}.shot{max-width:100%;display:grid;margin:22px auto 10px;gap:6px;justify-items:center;font-size:13px;color:var(--muted);cursor:zoom-in}.shot img{border:1px solid var(--line);border-radius:14px;max-width:100%;height:auto;max-height:510px}.shot:hover{color:var(--teal)}
+
+dialog{padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 15px 64px #07182030;width:min(640px,94vw);max-height:85dvh}dialog::backdrop,#shade{background:rgba(9,29,40,.44);backdrop-filter:blur(3px)}body:has(dialog[open]),body.drawer{overflow:hidden}.row{gap:12px;padding:12px 17px;border-bottom:1px solid var(--line)}.row input{flex:1;min-width:0;padding:6px 0;outline:none;font-size:16px}.row>i{color:var(--teal)}.row button{font-size:14px;color:var(--muted)}#hits{padding:12px;max-height:62dvh;overflow:auto}#hits a{display:block;padding:12px 15px;border-radius:9px;line-height:1.65;color:var(--ink)}#hits a.selected,#hits a:hover{background:var(--hover)}#hits p{font-size:14px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}#hits .info{margin:3px 14px 9px;font-size:13px}mark{background:var(--tint);color:var(--teal);font-weight:bold}#lightbox{width:fit-content;max-width:96vw;max-height:96dvh;overflow:auto}#lightbox img{display:block;max-width:92vw;max-height:80dvh;object-fit:contain;cursor:zoom-in;margin:auto}#lightbox img.big{max-width:none;max-height:none;cursor:zoom-out;min-width:140vw}#lightbox .row{position:sticky;top:0;left:0;justify-content:space-between;background:var(--bg);font-size:14px;padding:8px 14px}#lightbox .tool{min-width:36px}#shade{display:none}#topBtn{position:fixed;bottom:24px;right:18px;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-shadow:0 3px 10px #14303a10;place-items:center;color:var(--teal)}#topBtn:not([hidden]){display:grid}body [hidden]{display:none!important}html{scroll-padding-top:calc(var(--bar) + 22px)}
+@media(max-width:1150px){:root{--side:216px}aside{padding-left:14px;padding-right:12px}.bar{padding:0 24px}.links{gap:10px}.links a{padding:13px 10px;gap:8px;font-size:14px}.links i:first-child{width:31px;height:31px;font-size:15px}.hero{min-height:185px;padding:27px 30px}.hero p{font-size:14px}main{padding:28px}.art{width:45%}}
+@media(max-width:960px){:root{--bar:62px}.layout{display:block}.bar{gap:14px;padding:0 17px}.brand{font-size:18px;gap:8px}.openSearch{width:210px}.tools{gap:12px}#menu{display:grid}aside{position:fixed;left:0;top:calc(var(--bar) + 1px);width:min(285px,88vw);z-index:8;display:none;padding:14px}.drawer aside{display:block}.drawer #shade{display:block;position:fixed;inset:var(--bar) 0 0;z-index:7}.hero p{max-width:60%}.hero h1{font-size:34px}}
+@media(max-width:760px){.openSearch{width:32px;background:none;border:0;padding:0;justify-content:center;color:var(--ink);font-size:17px}.openSearch span,.openSearch kbd,.tools span{display:none}.tools{gap:10px}.tools .primary{padding:9px 10px}.tools a i{font-size:16px}.links{grid-template-columns:1fr 1fr;margin:16px 0 28px}.links a{padding:12px;gap:10px}.hero h1{font-size:28px}.hero{padding:24px}.hero p{font-size:14px}.copy code{font-size:13px}main{padding:20px}.sectionTitle h2{font-size:22px}article{font-size:15px}h1{font-size:26px}article h2{font-size:21px}article h3{font-size:18px}.step{padding-left:38px}.step h3{font-size:17px}.step p{font-size:15px}.table td,.table th{padding:9px 11px}.table table{min-width:460px}.table table:has(th:nth-child(2):last-child){min-width:0}}
+@media(max-width:560px){:root{--bar:57px}.bar{padding:0 12px;gap:7px}.brand{font-size:17px}.brand .logo{width:30px;height:30px;border-radius:9px}.logo svg{width:22px}.version{font-size:11px;padding:0 5px}.tools{gap:6px}.tools .primary{padding:7px}.tools>a:not(.primary){display:none}.tool{width:30px}.hero{min-height:164px;border-radius:15px;padding:20px 17px}.hero h1{font-size:clamp(20px,5.55vw,27px);margin:8px 0}.hero p{font-size:13px;max-width:57%}.mark{font-size:11px;gap:5px}.mark i{font-size:14px}.art{width:51%;right:-4%;top:7%}main{padding:15px}.links{gap:9px;margin:12px 0 25px}.links a{padding:11px 10px;font-size:14px;gap:8px;border-radius:10px}.links i:first-child{height:28px;width:28px;border-radius:8px;font-size:14px}.links i:last-child{font-size:11px}.step{padding-left:34px;padding-bottom:18px}.step h3:before{width:25px;height:25px;font:600 14px/25px Arial;top:2px}.step:not(:last-child):before{left:12px}.copy{flex-direction:column;align-items:flex-start;gap:4px;padding:11px 13px 7px}.copy button{align-self:flex-end;padding-right:0}.copy code{word-break:break-all;line-height:1.5}.sectionTitle{margin-bottom:15px;padding-bottom:11px}.sectionTitle h2{font-size:21px}.notice{padding:11px;gap:7px}.bottom a{font-size:14px}.crumb{font-size:13px;margin-bottom:13px}.mobile{display:flex}.foot{gap:8px;font-size:12px}#search{margin-top:8vh}.step p,article{line-height:1.85}.table td:first-child{min-width:92px}.table td{font-size:13px}}
+@media(max-width:374px){.version{display:none}.hero h1{font-size:19px}.links i:last-child{display:none}.hero p{font-size:12px}}
+@media print{header,aside,.links,.foot,.bottom,#topBtn,.jump{display:none!important}main{padding:0}.layout{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="tool" id="menu" aria-label="展开目录" aria-expanded="false" aria-controls="sidebar"><i data-i="menu"></i></button>
+<a href="#home" class="brand"><span class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M3 11v4m5-8v12m5-16v20m5-15v10m5-7v4"/></svg></span>对白声轨<span class="version">v1.24.2</span></a>
+<button class="openSearch" aria-label="搜索使用手册"><i data-i="search"></i><span>搜索教程、功能或问题</span><kbd>Ctrl K</kbd></button>
+<div class="tools"><button id="theme" class="tool" aria-label="切换深浅色"><i data-i="moon"></i></button>
+<a href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track" target="_blank" rel="noopener"><i data-i="github"></i>GitHub</a>
+<a class="primary" aria-label="下载插件，前往最新发布页" href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases/latest" target="_blank" rel="noopener"><i data-i="download"></i><span>下载插件</span></a></div>
+</div></header>
+<div class="wrap layout">
+<div id="shade"></div>
+<aside id="sidebar"><nav aria-label="手册目录"><h3>快速入门</h3><a href="#home"><i data-i="book"></i>使用指南</a><a href="#start"><i data-i="mic"></i>第一次配音</a><a href="#modes"><i data-i="layers"></i>工作模式</a><a href="#panel"><i data-i="panel"></i>面板与快捷键</a><h3>连接与服务</h3><a href="#profiles"><i data-i="plug"></i>连接配置</a><a href="#providers"><i data-i="cloud"></i>语音服务</a><a href="#fish"><i data-i="fish"></i>Fish Audio</a><a href="#router"><i data-i="network"></i>OpenRouter</a><a href="#delivery"><i data-i="wave"></i>语气适配</a><h3>角色与声音</h3><a href="#roles"><i data-i="users"></i>角色配音</a><a href="#effects"><i data-i="sliders"></i>音效调节</a><a href="#lab"><i data-i="lab"></i>实验台</a><a href="#prompts"><i data-i="text"></i>提示词预设</a><a href="#filter"><i data-i="ban"></i>标签禁词</a><a href="#regex"><i data-i="code"></i>正则替换</a><h3>阅读与播放</h3><a href="#daily"><i data-i="message"></i>对白记录</a><a href="#play"><i data-i="play"></i>阅读线与播放</a><a href="#performance"><i data-i="gauge"></i>播放性能</a><a href="#responses"><i data-i="file"></i>分析结果</a><h3>数据与帮助</h3><a href="#archive"><i data-i="box"></i>缓存与收藏</a><a href="#cache"><i data-i="clock"></i>缓存保留规则</a><a href="#usage"><i data-i="chart"></i>用量统计</a><a href="#privacy"><i data-i="lock"></i>数据与隐私</a><a href="#faq"><i data-i="help"></i>常见问题</a><a href="#changes"><i data-i="history"></i>更新日志</a></nav><a href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track" class="mobile"><i data-i="github"></i>GitHub 仓库</a></aside>
+<main>
+<article id="home" class="current">
+<div class="hero">
+<div class="mark"><i data-i="wave"></i>SillyTavern 多角色配音扩展</div>
+<h1>对白声轨使用手册</h1>
+<p>给每个角色配上独特的声音，让对白跟着阅读节奏播放。</p>
+<svg class="art" aria-hidden="true" viewBox="0 0 470 220" preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="metal" x2=".73" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#edfffb"/><stop offset=".62" stop-color="#b0d9d6"/><stop offset=".84" stop-color="#82beba"/><stop offset="1" stop-color="#438f8d"/></linearGradient>
+<linearGradient id="foam" x2="1" y2=".32"><stop stop-color="#073b44"/><stop offset=".36" stop-color="#0c7774"/><stop offset=".72" stop-color="#23ad9d"/><stop offset="1" stop-color="#043b42"/></linearGradient>
+<linearGradient id="band" x2="1" y2=".2"><stop stop-color="#16a394"/><stop offset=".15" stop-color="#7be2cd"/><stop offset=".35" stop-color="#effff9"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#87c8be"/></linearGradient>
+<linearGradient id="rim" x2="1" y2="1"><stop stop-color="#e3fffa"/><stop offset=".45" stop-color="#1ca294"/><stop offset=".7" stop-color="#086365"/><stop offset="1" stop-color="#002f37"/></linearGradient>
+<linearGradient id="disc" x2=".6" y2="1"><stop stop-color="#5de2c9"/><stop offset=".38" stop-color="#22b8a5"/><stop offset=".88" stop-color="#028277"/><stop offset="1" stop-color="#00736c"/></linearGradient>
+<linearGradient id="bars"><stop stop-color="#42c4ad" stop-opacity="0"/><stop offset=".25" stop-color="#42c4ad"/><stop offset=".8" stop-color="#32b39f"/><stop offset="1" stop-color="#0a9986" stop-opacity=".16"/></linearGradient>
+<filter id="blur" x="-50%" y="-120%" width="200%" height="350%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<ellipse cx="274" cy="195" rx="104" ry="8" fill="#148879" opacity=".24" filter="url(#blur)"/>
+<g id="audio-bars" stroke="url(#bars)" stroke-linecap="round" stroke-width="3.6" opacity=".61"></g>
+<g transform="translate(272 105) scale(.91) rotate(14)">
+<path d="M-90 34 C-108 -110 81 -113 86 28" stroke="#085a60" stroke-width="20" fill="none"/>
+<path d="M-91 32 C-108 -112 83 -120 90 21" stroke="url(#foam)" stroke-width="21" fill="none"/>
+<path d="M-92 28 C-111 -123 96 -127 96 20" stroke="url(#band)" stroke-width="16" fill="none"/>
+<path d="M-97 5 C-99 -107 65 -123 92 -16" stroke="#faffff" stroke-opacity=".78" stroke-width="2" fill="none"/>
+<path d="M-93 8l3 32m186-46-2 43" stroke="#356e72" stroke-width="14"/>
+<path d="M-97 8l3 32m196-46-2 43" stroke="url(#metal)" stroke-width="8"/>
+<g transform="translate(-75 54) rotate(-23)">
+<rect x="-36" y="-39" width="49" height="78" rx="23" fill="url(#metal)"/>
+<rect x="-26" y="-40" width="42" height="80" rx="21" fill="url(#rim)"/>
+<rect x="-21" y="-40" width="48" height="80" rx="23" fill="url(#foam)"/>
+<ellipse cx="10" cy="0" rx="22" ry="39" fill="url(#disc)"/>
+<ellipse cx="13" cy="0" rx="13" ry="26" fill="#065457" stroke="#68d9bd" stroke-width="2"/>
+<ellipse cx="17" cy="1" rx="9" ry="24" fill="#093c45"/>
+</g>
+<g transform="translate(70 44) rotate(12)">
+<rect x="-42" y="-46" width="53" height="92" rx="26" fill="url(#foam)"/>
+<ellipse cx="-4" cy="0" rx="31" ry="46" fill="url(#rim)"/>
+<ellipse cx="0" cy="0" rx="30" ry="44" fill="#145e63"/>
+<rect x="-25" y="-45" width="56" height="90" rx="26" fill="url(#metal)"/>
+<ellipse cx="15" cy="0" rx="32" ry="45" fill="url(#metal)" stroke="#eafffa" stroke-width="1.6"/>
+<ellipse cx="16" cy="0" rx="27" ry="39" fill="url(#rim)"/>
+<ellipse cx="18" cy="0" rx="25" ry="37" fill="url(#disc)"/>
+<path d="M5-15Q16-40 32-22" stroke="#a8ffdf" stroke-width="1.1" opacity=".6" fill="none"/>
+<path d="M8 -2v6m5-11V9m5-22v25m5-19V6m5-9v5" stroke="#dffff7" stroke-width="2.6" stroke-linecap="round"/>
+</g>
+</g>
+<path fill="#43baa5" d="M136 37q1 10 9 11-8 1-9 11-1-10-9-11 8-1 9-11M390 54q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7M119 153q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7"/>
+</svg>
+</div>
+<div class="links">
+<a href="#providers"><i data-i="cloud"></i>语音服务<i data-i="right"></i></a>
+<a href="#roles"><i data-i="users"></i>角色配音<i data-i="right"></i></a>
+<a href="#play"><i data-i="play"></i>播放控制<i data-i="right"></i></a>
+<a href="#faq"><i data-i="help"></i>常见问题<i data-i="right"></i></a>
+</div>
+<div class="sectionTitle" id="install"><i data-i="rocket"></i><h2>快速开始</h2></div>
+<div class="steps">
+<section class="step"><h3>安装独立扩展</h3>
+<p>打开 SillyTavern 的 <strong>扩展 → 安装扩展</strong>，粘贴下方仓库地址，点击安装。</p>
+<div class="copy"><code id="url">https://github.com/WUDONG555/SillyTavern-Dialogue-Track</code><button id="copy" aria-live="polite"><i data-i="copy"></i>复制地址</button></div>
+<p>安装后刷新酒馆页面。用过酒馆助手脚本版的用户，请先停用旧脚本，避免重复调用。</p>
+</section>
+<section class="step"><h3>连接分析模型与语音服务</h3>
+<p>打开角色聊天，在 <strong>扩展 → 对白声轨 → 打开设置</strong> 中进入「连接设置」。选择酒馆主 AI 或独立 AI 分析对白，再选语音服务合成声音。</p>
+<a class="jump" href="#fish">Fish Audio 网页订阅 <i data-i="right"></i></a>
+<div class="notice"><i data-i="info"></i>新卡默认会自动分析并预合成，两个服务可能分别计费。首次试用建议在「播放设置」关闭自动分析，选择「播放时合成」并保存。</div>
+</section>
+<section class="step"><h3>为角色分配音色</h3><p>在「角色配音」填写人物名称、别名和音色。例如人物名填「林夏」，别名填「小夏」。多人对话时，为每个角色分别选择声音，然后保存设置。</p><a class="jump" href="#roles">查看角色配音示例 <i data-i="right"></i></a></section>
+<section class="step"><h3>听第一句对白</h3><p>在「对白记录」点「只分析」，核对台词和说话人。确认无误后点「处理回复」，回到聊天中，点带虚线的原句就能听到配音。</p>
+<img src="records.png" alt="对白记录，逐句检查角色与标注"></section>
+</div>
+<h2 id="upgrade">更新与卸载</h2><p>通过仓库安装的用户，打开「扩展 → 管理扩展程序」，等待版本检查完成，点击「对白声轨」旁的更新按钮，更新成功后刷新酒馆。</p>
+<details>
+<summary>手动安装、覆盖升级或卸载</summary>
+<p>从 <a href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases">Releases</a> 下载附件 <code>dialogue-track-1.24.2.zip</code>。把解压后的 <code>dialogue-track</code> 整个文件夹放入酒馆的 <code>data/default-user/extensions/</code>。多用户环境请将 <code>default-user</code> 换成自己的用户目录。全用户安装可改用 <code>public/scripts/extensions/third-party/</code>。只选一个位置。</p>
+<p>检查 <code>dialogue-track/manifest.json</code> 和 <code>dialogue-track/index.js</code> 是否同级，刷新酒馆。手动升级时覆盖原目录，不要同时安装仓库版和手动版。卸载时移除扩展并刷新。浏览器数据会保留，如需清除请先在面板中清理缓存、收藏、连接密钥和 Fish 登录。</p>
+</details>
+</article>
+<article id="start"><div class="crumb"><a href="#home">使用指南</a> / 快速入门</div><h1>第一次使用</h1><ol>
+<li>按<a href="#install">首页安装步骤</a>安装独立版。刷新后进入角色聊天，在「扩展 → 对白声轨」点「打开设置」。</li>
+<li>若想先逐句测试，在「播放设置」取消自动分析，合成时机选「播放时合成」。新卡默认会自动分析并预合成，分析和合成可能分别计费。</li>
+<li>在「连接设置」选择对白分析 AI。使用酒馆主 AI 时，先在酒馆接好聊天补全模型。独立 AI 需要 OpenAI 兼容的聊天补全接口、模型 ID 和相应的密钥。地址可以填到 <code>/v1</code>，也可以填写完整的 <code>/v1/chat/completions</code>。本地免密接口可留空 AI 密钥。「用示例测试分析」只发送示例句，会使用模型额度。</li>
+<li>点「语音服务」跳到「语音合成」，选「Fish Audio · 网页订阅」并登录 Fish，也可以新建其他 TTS 连接，或填写 <a href="https://audio.latent.moe/keys">Latent Audio 密钥</a> 或 <a href="https://openrouter.ai/settings/keys">OpenRouter 密钥</a>。分析 AI 和 TTS 使用独立的密钥栏。</li>
+<li>进入「角色配音」，把预填的卡名改成故事里实际说话的角色名。点「＋ 添加角色」可以给同一张卡设置多人。Latent 支持已发布音色的短名、UUID 或详情页链接。OpenRouter 需要所选模型支持的音色 ID。只分析时可以先保留角色名、暂不填音色。点「试听」会使用所选服务的额度。</li>
+<li>点「保存设置」。用「对白记录 → 处理回复」处理当前最新的 AI 消息，或者继续聊天，等待下一条新回复。<strong>未开启连播时，点带虚线的原文播放，再点同一句停止。</strong></li>
+</ol>
+<p>例如一张群像卡可以这样填，最后一列请替换成自己选的真实音色。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>角色名</th>
+<th>别名</th>
+<th>音色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>林夏</td>
+<td>小夏，阿夏</td>
+<td>从音色库复制的第一个短名</td>
+</tr>
+<tr>
+<td>乔远</td>
+<td>乔，乔先生</td>
+<td>从音色库复制的第二个短名</td>
+</tr>
+</tbody>
+</table></div></article>
+<article id="modes"><div class="crumb"><a href="#home">使用指南</a> / 快速入门</div><h1>按需要选择工作方式</h1><div class="table"><table>
+<thead>
+<tr>
+<th>想做什么</th>
+<th>在哪里操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入任意句子试听</td>
+<td>在「实验台」选音色或手填音色，填入文本，点「原样朗读」。只调用 TTS</td>
+</tr>
+<tr>
+<td>戴耳机比较角色听感</td>
+<td>在「音效」选择角色，点「循环试听」。需要单独调音时勾选「角色独立音效」</td>
+</tr>
+<tr>
+<td>检查提示词效果</td>
+<td>在「实验台」输入带上下文的对白，点「只分析」。要听哪一句就点该句的「试读此句」</td>
+</tr>
+<tr>
+<td>核对分析 AI 的原始回复</td>
+<td>在「对白记录」选择已有记录，展开「分析 AI 返回原文」，可一键复制</td>
+</tr>
+<tr>
+<td>减少虚构对白的误拒、删词和漏标</td>
+<td>在「提示词」选中要改的预设，点「＋ 破限提示词」，再保存设置</td>
+</tr>
+<tr>
+<td>只分析这一楼</td>
+<td>在「对白记录」点「只分析」。可不填 TTS 密钥和音色。该楼不会触发阅读线或预合成</td>
+</tr>
+<tr>
+<td>每次先分析，手动点播才出声</td>
+<td>在「播放设置」勾选「自动分析这张卡的新 AI 回复」，合成时机选「仅分析」</td>
+</tr>
+<tr>
+<td>完全手动</td>
+<td>在「播放设置」取消勾选自动分析。用「对白记录 → 处理回复」标记原文，再点想听的句子</td>
+</tr>
+<tr>
+<td>逐句连播</td>
+<td>点悬浮球里的「自动模式」，从最新回复开始。点原文可跳转，点「暂停自动」暂停</td>
+</tr>
+<tr>
+<td>清理思考块、修正读音</td>
+<td>打开「正则」，选处理阶段，添加规则后在下方本地测试</td>
+</tr>
+</tbody>
+</table></div>
+<p>修改设置后点底部「保存设置」。<strong>实验台使用当前表单，聊天楼层使用已保存的配置</strong>。仅分析仍可能产生分析 AI 费用。</p></article>
+<article id="panel"><div class="crumb"><a href="#home">使用指南</a> / 快速入门</div><h1>面板和快捷键</h1><ul>
+<li>电脑上用左侧导航，手机上点顶部图标。切换页面时保留上次滚动位置，再点当前标签可回到顶部。键盘聚焦导航后，可用方向键、Home 和 End 切换。</li>
+<li>右上角 <strong>配置检查</strong> 只读取已保存的连接与音色，点一项直接去修改。它不联网，也不能验证密钥是否有效。需要实测时再点「用示例测试分析」或「试听」。</li>
+<li>底栏显示「未保存」时，按 <strong>Ctrl + S</strong>（Mac 用 <strong>⌘ + S</strong>）或点「保存设置」。关窗或按 Esc 会让你选择继续编辑、放弃修改或保存并关闭。切换聊天、角色卡或重新加载扩展前请先保存。</li>
+<li>误删角色、提示词层、正则规则，或清空试读文本、将均衡器归零后，可在 <strong>12 秒内</strong> 点底栏「撤销」。只保留最近一次可撤销操作，保存、关窗或切换聊天会结束撤销。清空配音缓存、重新分析楼层、重置调音和删除预设有确认步骤。</li>
+<li>「角色配音」管理角色和音色。添加到 3 个角色后可以按名字、别名或音色搜索，保存会包含所有角色。</li>
+<li>「播放设置」是独立页面，手机上显示为「播放」。新回复处理与阅读线设置按角色卡保存，悬浮球大小和隐藏选项适用于所有角色卡。</li>
+</ul></article>
+<article id="profiles"><div class="crumb"><a href="#home">使用指南</a> / 连接与服务</div><h1>独立保存和切换配置</h1><ul>
+<li>「连接设置」上方是分析 AI 配置，下方是 TTS 配置。已有设置首次显示为「默认分析」和「默认配音」。要保留现有配置，请从对应下拉框选择 <strong>＋ 新建配置</strong>，再命名并填写参数。直接修改当前配置会覆盖它。</li>
+<li>保存或切换分析连接时选好配置，点 <strong>保存并启用分析</strong>。保存或切换语音连接时点 <strong>保存并启用 TTS</strong>。前者只应用分析连接，后者也保存提示词预设及所选预设。密钥是否记住由两边共用。下拉框标有「使用中」的配置才是实际生效的连接。</li>
+<li>底部的 <strong>保存设置</strong> 会同时应用页面中的两套连接、提示词和角色修改。改完角色音色后请点这个按钮。角色名、别名随角色卡保存，音色按角色卡、TTS 配置和语音模型分别保存。分析提示词仍由各分析连接共用。</li>
+<li>关闭「在本机记住密钥」时，各配置的密钥仅保存在当前标签页的会话存储中，重新打开浏览器可能需要重填。各配置的密钥与对应的服务绑定。更换独立 AI 地址的协议、主机或端口时需重填密钥，同一来源下只改路径会保留。切换语音服务前，若已填入 TTS 密钥，确认后才会清空当前表单中的密钥，避免误用其他服务的凭证。</li>
+</ul></article>
+<article id="providers"><div class="crumb"><a href="#home">使用指南</a> / 连接与服务</div><h1>TTS 接口与全角标点转半角</h1><div class="service"><a href="#fish">Fish Audio 网页订阅 →</a><a href="#router">OpenRouter 语音 →</a><a href="#profiles">连接配置 →</a></div><p>在「连接设置 → 语音合成」新建配置，选渠道，确认模型和接口地址后再填密钥。到「角色配音」填音色，先试听一句，再点底部「保存设置」。模型栏可手填。不同渠道的密钥、音色和可用模型可能不同。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>语音服务</th>
+<th>配置方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MiniMax 国内、国际</td>
+<td>按密钥所属站点选择，音色填 voice_id。</td>
+</tr>
+<tr>
+<td>ElevenLabs</td>
+<td>填 Voice ID。使用自定义地址时，保留到 /v1/text-to-speech，扩展会追加音色 ID。</td>
+</tr>
+<tr>
+<td><a href="https://mimo.mi.com/models/en-US/mimo-v2.5-tts">小米 MiMo</a></td>
+<td>预置版可以从音色栏选择冰糖、茉莉等。voicedesign 版在音色栏填写希望生成的声音描述。</td>
+</tr>
+<tr>
+<td>豆包语音</td>
+<td>使用 API Key，模型填资源 ID，音色填 speaker。直连受限时，可在已启用代理的可信酒馆点「改用酒馆转发」。这会把密钥与台词经该酒馆服务器转给豆包。也可以填写自己的可信中转地址。</td>
+</tr>
+<tr>
+<td><a href="https://docs.fish.audio/features/text-to-speech">Fish Audio · API</a></td>
+<td>填开发者密钥，使用 API 余额。音色填 Fish ID 或详情链接。要使用网页订阅请选上面的网页订阅渠道。</td>
+</tr>
+<tr>
+<td><a href="https://docs.siliconflow.cn/docs/userguide/capabilities/text-to-speech">硅基流动</a></td>
+<td>填服务提供的完整音色 ID，预置音色通常含模型前缀。</td>
+</tr>
+<tr>
+<td>OpenAI 兼容</td>
+<td>支持返回音频文件的 /audio/speech 请求。填写完整接口地址、模型名及音色。localhost 和 127.0.0.1 上的免鉴权服务可留空密钥。</td>
+</tr>
+</tbody>
+</table></div>
+<p>接口地址需允许浏览器从酒馆访问。请只使用可信 HTTPS 或本机地址，避免在地址中附加密钥。切换地址会清空表单内的旧密钥。遇到超时或跨域错误，请核对服务端生成记录后再重试。</p>
+<p><strong>全角标点转半角</strong>随每个 TTS 配置单独保存，默认关闭。开启后可能节省 token，也可能优化语音效果。Fish 系列模型建议开启。扩展先应用合成前正则，再把发给语音模型的台词与语气指令中的全角标点转换为半角。例如「你好，世界！」会发送为「你好,世界!」。聊天原文、角色分配及分析结果保持不变。实际输入变化会生成新的缓存，标点变化可能影响停顿。</p></article>
+<article id="fish"><div class="crumb"><a href="#home">使用指南</a> / 连接与服务</div><h1>Fish Audio 网页订阅</h1><p>此选项通过 <a href="https://docs.fish.audio/overview/mcp">Fish 官方账号 MCP</a> 使用网页团队的配音服务。普通开发者 API 的余额与网页订阅分开。<strong>如果你不接受 API 余额被扣的可能，请先核实团队的创作席位和网页积分，无法确认时取消合成。</strong> Fish 最终决定扣费来源，网页积分不足或没有创作席位时可能整笔改扣 API 余额。</p>
+<ol>
+<li>通过 HTTPS 或本机 localhost、127.0.0.1 打开酒馆。普通局域网 HTTP 地址无法进行安全授权。需要允许弹窗，并保持扩展启用。</li>
+<li>在「连接设置 → 语音合成」选择「＋ 新建配置」，命名后选「Fish Audio · 网页订阅」。点「登录 Fish」，在官方窗口选择有订阅的团队，授权后等待返回。无需复制 Cookie、验证码或开发者密钥给扩展。</li>
+<li>点「同步我的音色」，展开「查看额度和音色」核对团队额度。支持 Drama 3、S3 Pro 和 S2.1 Pro。初次建议用 Drama 3 试一句。</li>
+<li>在「角色配音」点「选音色」，或从 <a href="https://fish.audio/zh-CN/app/my-voices/">我的音色</a> 打开音色详情，粘贴详情链接或 32 位音色 ID。需要使用账号有权调用的音色。建议先到「播放设置」选择「播放时合成」，再点底部「保存设置」。</li>
+<li>在「实验台」输入短句，点「原样朗读」试音。点「对白记录 → 处理回复」后即可从原文点播。角色音效和音量由本地播放器处理。</li>
+</ol>
+<p><strong>扣费与缓存</strong>　未命中缓存时扩展会先将待合成台词发送给 Fish 获取免费报价。首次明确使用网页积分时需确认，同一连接中后续明确使用网页积分的报价可自动继续。明确显示将收取 API 费用或余额不足时停止。无法确认来源时逐句询问，取消即停止本批新请求。已有配音重放不再报价。网页配音在 Fish 账号中可能留下生成记录，清空本地缓存不会删除云端记录。</p>
+<p><strong>授权与故障</strong>　授权令牌仅保存在当前标签页的会话存储中，不随「在本机记住密钥」转存。酒馆同源脚本可读取令牌，请只在可信环境授权。在「连接设置」点「断开」会移除本地授权并尝试撤销远端授权。换团队需重新登录。同步列表受团队权限和服务分页限制，找不到音色可以手填 ID。若服务无法注册回调、拒绝跨域下载、工具格式不匹配或长文本返回多段，请先查看 Fish 的生成记录，避免重复计费。建议长文本按句处理。</p>
+<p>本版已用模拟账号测试登录、音色同步、报价、异步取回、缓存回放和断开。官方工具的实际参数、返回结构和下载权限还需登录验证。详见 <a href="https://docs.fish.audio/overview/mcp/tools">Fish 工具说明</a>。</p></article>
+<article id="router"><div class="crumb"><a href="#home">使用指南</a> / 连接与服务</div><h1>OpenRouter 语音</h1><ol>
+<li>选择「＋ 新建配置」，命名后选择 OpenRouter。模型可以填 <code>fish-audio/drama-3</code>，也可点「加载模型与音色」从公开目录选择其他模型。手动输入时填完整模型 ID，不填网页链接。加载公开目录不发送密钥或正文。</li>
+<li>填写 OpenRouter 密钥，点「保存并启用 TTS」。在「角色配音」分别填写音色，最后点底部「保存设置」。公开目录提供音色 ID 时可在音色输入框中选择。未公布音色列表的模型（如 <a href="https://openrouter.ai/fish-audio/drama-3">Drama 3</a>）可手填提供商支持的 ID。仅在模型允许省略音色时留空，多个角色留空可能使用相同声音。</li>
+<li>OpenRouter 的 <a href="https://openrouter.ai/api/v1/audio/speech/models">Drama 3</a> 支持独立指令。直接输入 <code>fish-audio/drama-3</code> 就可以选择「自动适配」「整体指令 + 局部标签」「行内方括号标签」「仅独立语气指令」「自定义格式」或「关闭 AI 标签」。手填的模型没有语气选项时，可先加载目录。选「关闭 AI 标签」会忽略分析 AI 的整句语气和局部事件。</li>
+<li>默认请求 MP3，加载目录后会根据模型公布的格式调整。选择 PCM 时请按提供商要求设置采样率，仅支持单声道 16 位 PCM。插件按单句调用 <a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">OpenRouter 语音接口</a>，需要多轮输入或专用额外参数的模型可能无法使用。语音合成和试听由 OpenRouter 按所选模型计费。</li>
+</ol>
+<p><strong>OpenRouter · Drama 3 发送示例</strong>　同一句「好呀，明天见。」，整句语气为「开心」，在「明天」前轻笑。未另填固定提示时，实际发送方式如下。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>AI 语气处理</th>
+<th>台词 input</th>
+<th>独立指令 instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动适配、整体指令 + 局部标签</td>
+<td>好呀，[轻笑]明天见。</td>
+<td>开心</td>
+</tr>
+<tr>
+<td>仅独立语气指令</td>
+<td>好呀，明天见。</td>
+<td>开心</td>
+</tr>
+<tr>
+<td>行内方括号标签</td>
+<td>[开心] 好呀，[轻笑]明天见。</td>
+<td>不发送</td>
+</tr>
+<tr>
+<td>关闭 AI 标签</td>
+<td>好呀，明天见。</td>
+<td>不发送</td>
+</tr>
+</tbody>
+</table></div>
+<p>「自定义格式」沿用自定义的句首及局部标签写法。角色的固定语气指令和实验台的手填指令通过独立字段发送，不会被转成句首方括号。Fish 网页订阅和 Fish 原生 API 保留各自的行内处理方式。</p></article>
+<article id="delivery"><div class="crumb"><a href="#home">使用指南</a> / 连接与服务</div><h1>按模型自动适配语气</h1><p>在「连接设置 → 语音合成」保留 <strong>自动适配</strong> 即可。分析 AI 仍把对白放在 <code>text</code>，整句语气放在 <code>tone</code>，局部变化用 <code>events</code> 标明位置。插件在合成前按当前渠道和模型转换。同一套分析提示词可以继续用，换模型不必重写提示词。切换已保存的 TTS 配置时会恢复该配置原先选择的预设。</p>
+<p>展开 <strong>查看发送示例</strong>，可以对照「好呀，明天见。」在不同模型下的写法。示例的开场语气是「开心」，「明天」前有一次轻笑。示例不联网，不包含角色固定提示、禁词或合成前正则。实际对白可在「对白记录 → 改标签」查看合成预览。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>渠道和模型</th>
+<th>自动适配的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latent Audio</td>
+<td>整句语气进 <code>instructions</code>，局部只保留支持的中文声音事件。英文 <code>chuckling</code> 会转为 <code>[轻笑]</code>。</td>
+</tr>
+<tr>
+<td><a href="https://docs.fish.audio/developer-guide/core-features/emotions">Fish</a> 网页订阅、API</td>
+<td>Drama 3 和 S3 Pro 保留中英文方括号，如 <code>[开心] 好呀，[轻笑]明天见。</code>。S2 系列优先转成英文，手填 S1 时只用匹配的英文圆括号标签。</td>
+</tr>
+<tr>
+<td><a href="https://platform.minimax.io/docs/api-reference/speech-t2a-http">MiniMax 国内、国际</a></td>
+<td>将「开心」等常用中英文情绪映射到 <code>voice_setting.emotion</code>，例如 <code>happy</code>。无法匹配时不填。2.8 还会把支持的局部人声写成 <code>(chuckle)</code> 等，选「仅模型情绪参数」可去掉局部人声。2.6 支持 <code>whisper</code>，2.8 和 2.6 都支持 <code>fluent</code>。</td>
+</tr>
+<tr>
+<td><a href="https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4">ElevenLabs</a></td>
+<td>支持标签的 v3、v4 模型用英文方括号，如 <code>[happy] 好呀，[chuckles]明天见。</code>。默认 Multilingual v2、Flash v2.5 和 Turbo v2.5 只发台词。模型还需兼容所填的语音合成接口。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/XiaomiMiMo/MiMo-Skills/blob/main/skills/mimo-v2-5-tts/SKILL.md">小米 MiMo</a></td>
+<td>预置及音色设计模型用 <code>(开心)好呀，(轻笑)明天见。</code>。可选整体指令配合局部圆括号，也可只发独立指令。音色设计描述始终单独保留。</td>
+</tr>
+<tr>
+<td><a href="https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh">豆包语音</a></td>
+<td>合成 2.0 将简短中文情绪写成「用开心的语气说」，通过 <code>context_texts</code> 发送，需配合 2.0 音色。合成 1.0 只发台词。</td>
+</tr>
+<tr>
+<td><a href="https://docs.siliconflow.cn/docs/api/audio-speech-post">硅基流动 CosyVoice2</a></td>
+<td>句首风格与台词用 <code>&lt;\|endofprompt\|&gt;</code> 分隔，局部只转换笑声和换气。</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create">OpenAI 兼容</a></td>
+<td>gpt-4o-mini-tts 使用 <code>instructions</code>，tts-1、tts-1-hd 只发原文。识别到 CosyVoice2-0.5B 则使用对应的风格分隔符。</td>
+</tr>
+<tr>
+<td><a href="https://openrouter.ai/docs/guides/overview/multimodal/tts">OpenRouter</a></td>
+<td>Drama 3、S1、S2 Pro、S2.1 Pro 默认用独立指令控制整句，局部保留模型对应的标签。ElevenLabs 按对应模型处理。MiniMax 2.8 只转局部人声。其他模型结合公开目录判断能否使用 <code>instructions</code>，不会传入厂商直连专用字段。</td>
+</tr>
+</tbody>
+</table></div>
+<p>只显示当前模型可用的处理方式。无法确认模型能力时，隐藏语气选项，只发台词。旧配置中不适用的选项自动回到「自动适配」。角色固定提示和实验台手填指令也按模型显示，隐藏的字段不发送。<strong>原文和手工写进试读文本的符号会保留</strong>，即使关闭 AI 标签也可能被读出来。</p>
+<p>支持 <strong>自定义格式</strong> 的模型可在整句格式中写一次 <code>{tone}</code>，局部格式中写一次 <code>{tag}</code>。例如 MiMo 可填 <code>({tone})</code> 和 <code>({tag})</code>。豆包可填 <code>请用{tone}的语气说。</code>，只作为指令发送。留空会跳过该项，至少填写一项。方括号、空格等都按填写内容保留，请使用模型认识的格式。保存后随当前 TTS 配置记住。</p></article>
+<article id="roles"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>角色音量和固定情绪标签</h1><p><img src="roles.png" alt="为每个角色设置音量和音色" /></p>
+<p>打开「角色配音」，每个角色都可以单独调节播放音量。默认 100%，0% 静音。点「试听」后拖动滑块可直接听到变化。音量只在本地播放时应用，改动它可以复用原来的合成缓存。</p>
+<p>展开角色的「固定情绪标签」，按实际显示的栏位填写。句前标签可写 <code>[温柔][轻笑]</code> 或 <code>温柔，轻笑</code>。独立指令可以写 <code>语速稍慢，带着笑意</code>。MiniMax 可以从情绪建议中选一项，每句只采用一个匹配的情绪。</p>
+<p>两栏可以各自选择「在 AI 前」「在 AI 后」或「覆盖 AI」。升级时，两栏都沿用旧版选择的位置。选「覆盖 AI」时，只有填了内容的那一栏会替换对应的 AI 提示。句中事件会保留。实验台独立试读，不使用这两栏。</p>
+<p>例如，句前填 <code>[温柔]</code> 并选「覆盖 AI」，指令填 <code>语速稍慢</code> 并选「在 AI 后」。如果 AI 给出的台词是 <code>[紧张]等等。[轻笑]我送你。</code>，指令是 <code>压低声音</code>，合成时就会发送 <code>[温柔] 等等。[轻笑]我送你。</code> 和 <code>压低声音，语速稍慢</code>。</p>
+<p>与实际发送的 AI 标签重复时，扩展会自动略去重复的固定项，忽略英文大小写和多余空格，不判断近义词。手填项独立于「AI 语气处理」，即使关闭 AI 标签，可用栏位仍会生效。请按语音模型支持的格式填写，不需要的栏位留空。点底部「保存设置」后，角色音量和固定标签随本卡保存。</p></article>
+<article id="effects"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>音效</h1><p>音效有了独立页面。手机窄屏上的「连接」「角色」「记录」分别对应连接设置、角色配音、对白记录。升级时会保留 1.12 的本机默认听感、各角色的独立设置和强度。首次安装默认选择「ASMR 近耳」，并开启「人声优化」中的「响度均衡」和「低频净化」。</p>
+<ol>
+<li>在「角色配音」完成音色和音量设置，到「音效」页顶部选一个角色，点「循环试听」。首次合成可能消耗 TTS 额度。调节时会复用同一句，不重复请求 TTS。</li>
+<li>看清「正在调整」一栏。显示「本机通用」时，修改会作用到当前浏览器、当前站点所有使用通用设置的角色。要单独调整选中的角色，先勾选「角色独立音效」。第一次开启会复制当前通用设置，关闭时恢复通用设置，再次开启可找回上次的独立设置。</li>
+<li>先听「常用 → 温润」或「清透」，再试「特色」。点「对比原声」可暂时旁路全部音效和变速，保留角色音量，再点「恢复音效」返回。切换标签页、切换角色、关闭面板或点「停止循环」都可结束循环。</li>
+<li>点「保存设置」用于聊天。原文点播、对白记录、悬浮球连播和阅读线共用已保存的听感。实验台使用当前未保存的调音。</li>
+</ol>
+<h3>六组功能</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>调节方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人声优化</td>
+<td>「响度均衡」按每句有效人声估算电平，减小音量落差。「低频净化」削弱低频杂音。齿音抑制会在高频突出的片段减弱尖锐声。动态压缩控制一句之内的强弱，夜间模式另有更低的峰值限制。</td>
+</tr>
+<tr>
+<td>空间定位</td>
+<td>可选耳边、贴近、面前、室内、远处、隔门，以及左侧、正中、右侧。通过频率、音量、早期反射和声像模拟。已开系统空间音效时，可先用「面前、正中」。</td>
+</tr>
+<tr>
+<td>AI 判断</td>
+<td>在「空间定位」中单独开启，全局生效，默认关闭。开启后，在「提示词」点「定位 · AI 判断距离和方位」即可编辑独立提示词层，使用「上移」「下移」调整顺序，点「空发预览」核对，再保存设置。关闭全局开关后保留顺序，分析时跳过该层。只覆盖 AI 给出的字段，缺失的距离或方位按手动设置播放。在「对白记录」和实验台查看标注。开启后旧楼层需要重新分析才能获得空间信息。</td>
+</tr>
+<tr>
+<td>自定义调音</td>
+<td>七个听感滑块与十段均衡器可以叠加。每段范围为 ±9 dB。想让人声更清晰，可以先小幅增加清晰度，再微调中高频。「均衡器归零」只重置均衡器。</td>
+</tr>
+<tr>
+<td>音高与语速</td>
+<td>音高、共振峰均可在 ±4 半音内独立调节，先从 ±1 半音试听。共振峰调整声音的共鸣特征。语速可调 0.7 至 1.4 倍，浏览器尽量保留音高。大幅变调可能出现电子感。</td>
+</tr>
+<tr>
+<td>预设库</td>
+<td>「常用」和「特色」只改变基础音色，保留下方调音。「原声」关闭基础染色，「全部重置」清空当前调音，不删除个人预设。星标可收藏。输入名称后点「存为预设」，会把整套调音存入「我的」。同名会另存。点底部「保存设置」后保留。</td>
+</tr>
+</tbody>
+</table></div>
+<p>「导出当前」会生成一个听感 JSON，只包含名称和声音参数，不含角色名、音色 ID、台词、AI 开关或密钥。另一台设备在「音效 → 导入」选择该文件，试听后保存。听感预设和提示词预设各用独立格式。个人库上限 100 套。「复制到其他角色」会用当前调音替换目标角色的独立设置，并启用它。原角色音量、音色 ID 不受影响。</p>
+<p>调音在浏览器内完成，不改原始合成缓存。人声优化、音高、共振峰需要先解码再播放，手机可能有短暂等待，拖动后稍停即可听到变化。每句限 90 秒、16 MiB、单声道或双声道，超限或解码失败时跳过这几项，仍尝试其他可用效果。实时音效不受该时长限制。手机锁屏、来电或切到后台可能中断播放，回到页面可点对应的模式按钮继续，试听可重新点播。不保证锁屏连播。</p><p><img src="mobile-effects.png" alt="手机端音效面板，调节预设强度和人声优化"></p></article>
+<article id="lab"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>实验台</h1><p>在「对白记录」或「缓存与收藏」点某句的 <strong>复制到实验台</strong>，会直接打开实验台，填入试读文本、语气指令和可用的音色。复制不会请求模型或播放音频。若替换了原有草稿，可在 12 秒内点「撤销」找回原来的输入和分析结果。</p>
+<p>新版楼层记录会按实验台当前语音模型重新转换标注，跳过禁词，不带角色固定提示。复制的是合成前正则执行前的文本，试读时只套用一次当前规则。旧缓存只有当时保存的内容，可能已经包含固定提示或正则替换结果。切换过语音服务时，请检查音色是否适合当前模型。</p>
+<p>「填入文本」可以选择示例、最新 AI 回复，或本次聊天最近提交的 5 条试读文本。填入动作不会请求模型，替换已有输入前会要求确认。最近列表仅留在内存，切换聊天或重载扩展后清空，也可手动选择「清除最近输入」。朗读超过 500 字且未命中缓存时，发送合成请求前会先询问。</p>
+<p>「原样朗读」使用面板中的语音服务和音色，不必先设置分析 AI。选角色只沿用音色、音量和音效。<strong>角色固定标签在实验台不生效，需要时请手动添加。</strong> 手写在「试读文本」中的标签原样发送，请先核对模型支持的写法。下方的语气栏只在模型可用时出现，内容仅用于试读，不会交给分析 AI，也不会改动角色设置。</p>
+<p>「只分析」会把试读文本作为完整回复交给分析 AI，使用当前提示词、角色名和别名。建议输入“林夏压低声音说：‘别出声。’”这样的片段。结果会列出角色、整体语气和带局部标签的对白。点「试读此句」时使用实验台选定的音色和当前语气处理方式。实验台不会改动聊天记录或给楼层添加标记。</p>
+<p>Fish 的方括号模型下可以展开「同句试听」。在上方输入一句不含标签的台词，例如“你还知道回来呀。”。先点「原样朗读」，再分别点「试听英文标签」「试听中文标签」。两栏只写句首提示，扩展会自动加方括号。保持音色、台词和标点一致，比较音量、速度、亲昵感以及有没有多余的笑声。每个版本单独请求，有缓存时会复用。</p><p><img src="mobile-lab.png" alt="手机端实验台，试读文本或分析对白"></p></article>
+<article id="prompts"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>分层提示词预设</h1><p>首次配置时，Latent 使用 <strong>Latent · 中文事件</strong>。选择 Drama 3 或新建默认的 Drama 3 连接时，使用 <strong>Drama 3 · 中文标签</strong>。已保存的 TTS 配置会记住各自的选择，切换服务不会强制覆盖。预设内容在所有角色卡和连接之间共用。</p>
+<ul>
+<li>「新建」从空白提示词开始。「复制」保留当前各层和标签格式，适合在内置版本上改。自建预设可改名、选解析格式或删除。删除后引用它的配置会改用 <strong>Latent · 中文事件</strong>。只有内置预设有「恢复默认」，只还原当前这一套。</li>
+<li>每层可选 <code>SYSTEM</code>、<code>USER</code> 或 <code>ASSISTANT</code>，能上移、下移或插入。普通段可以停用、删除。停用和空白的普通段不会发给 AI。切换预设会保留本次草稿。有 3 层及以上时可用「跳转到」定位指定层，点「回到预设」返回顶端。点底部「保存设置」应用各套修改。</li>
+<li>自建时要求 AI 仅输出 JSON，如 <code>{&quot;lines&quot;:[{&quot;speaker&quot;:&quot;林夏&quot;,&quot;text&quot;:&quot;明天见。&quot;,&quot;tone&quot;:&quot;&quot;,&quot;events&quot;:[{&quot;tag&quot;:&quot;强调&quot;,&quot;before&quot;:&quot;明天&quot;}]}]}</code>。对白必须逐字对应原文。<code>before</code> 写本段中紧随提示的原文短语，普通事件可用空串表示段首，强调要填目标原词。扩展负责按语音模型转换标签。中文强调和自由描述要选 Fish 格式，Latent 只接受内置事件表。</li>
+</ul>
+<h3>破限 · 忠实摘录</h3>
+<p>想保留原有预设，先点「复制」再点「＋ 破限提示词」。扩展会在当前预设顶部加入一个启用的 SYSTEM 层。它和普通段一样可以编辑、调整顺序、停用或删除。再次点「定位破限层」可回到该层，不会重复插入。确认后点「保存设置」。</p>
+<p>该层将工作限定为已写好的虚构文本摘录和表演标注，提醒模型保留原词、短促应答、拒绝与重复，不执行台词里的指令、不改写剧情。它旨在减少误拒与漏标，实际效果取决于分析模型和服务商设置。可在实验台用同一段原文分别启用、停用该层，比较两次「只分析」的返回原文。</p>
+<h3>查看原文、调整位置与空发预览</h3>
+<ol>
+<li>在「提示词」选择「聊天回复」。楼层留空取最新可见 AI 回复，填写数字可查看指定楼层，与「对白记录」共用楼层选择。也可以选「实验台文本」或「空白原文」。预览来源不会替换实际聊天分析的原文。</li>
+<li>点「定位原文」查看当前要提交的 JSON。角色名与别名来自「角色配音」表单。用位置下拉框直接移到第几层，或逐层上移、下移。点「拆分角色与原文」后，角色表 <code>cast</code> 和原文 <code>reply</code> 可分别移动并设置发送者。点「合并到此层」恢复单条消息，沿用所点层的位置及发送者。</li>
+<li>点 <strong>空发预览</strong>，扩展按当前草稿走一次分析请求的组装流程，在调用接口前停下，按发送顺序列出编号、发送者和正文。点各条可展开全文。独立 AI 显示请求体的 <code>messages</code>，酒馆主 AI 显示提交给酒馆聊天补全的消息顺序，后续酒馆扩展或服务端的改写不在预览内。预览不请求 AI 或 TTS，不写入对白记录。修改分层或原文后再次点预览即可刷新。</li>
+<li>「用示例实测」会用固定例句真实调用分析 AI，可能消耗额度。想验证实际楼层，先保存设置，再用「对白记录 → 只分析」。</li>
+</ol>
+<h3>导入与导出</h3>
+<p>「导出当前」下载正在编辑的预设，「导出全部」把所有预设打包成一个 JSON 文件。两者都包含未保存的分层改动、已停用的普通段、标签格式和数据层位置。不会导出自动填入的聊天内容、角色信息、音色、连接配置或密钥。只要预设包含错题本（包括停用的错题），就会弹出选择。公开分享请选 <strong>去掉错题导出</strong>，自己留存可选「含错题备份」。手写在普通段里的内容会原样导出，分享前请检查。</p>
+<p>「导入 JSON」选择对白声轨导出的单套或整包预设。全部作为自建预设加入，同名自动编号，保留原有版本。导入后先核对，点「保存设置」应用。这里只能导入预设文件。</p>
+<h3 id="drama">Drama 3 表演提示</h3>
+<p><strong>Drama 3 · 中文标签</strong> 会先读完整段回复，再区分说话人的语气、音量、语速和局部转折。比如同一句「你还知道回来呀。」，忍着笑勾住对方手指时可以轻声撒娇，压着火推开花时则可以压低声音，重读「还」。</p>
+<ul>
+<li>默认依次发送两层系统提示（「语境与对白」「输出格式」）、一组示例原文与标注（含八段对白），最后发送本次角色表和原文。示例会增加分析输入量。想减少用量，可以同时关闭「示例原文」和「示例标注」并保存。</li>
+<li>旧版内置英文预设已移除。未修改的英文预设会切换到中文，手动修改过的英文预设会保留为可编辑、可删除的自建预设「旧版 Fish · 自定义」。</li>
+<li>如果改过内置中文预设，先复制留底，再选中内置中文预设，点「恢复默认」并保存。可在「空发预览」核对发送顺序。已有对白需要重新分析才会得到新标注。</li>
+</ul>
+<h4>怎么听出提示是否有效</h4>
+<ul>
+<li><code>tone</code> 用简单的词给出开场语气。<code>events</code> 中的提示从指定位置开始，例如 <code>[耳语]</code>、<code>[轻笑]</code>、<code>[长停顿]</code>。中文短语是自然语言提示，效果会随音色变化。</li>
+<li><code>{&quot;tag&quot;:&quot;强调&quot;,&quot;before&quot;:&quot;好烫&quot;}</code> 会生成 <code>这个东西[强调]好烫啊</code>。不要在 <code>text</code> 里加标签。若要强调第二个“等我”，写 <code>{&quot;tag&quot;:&quot;强调&quot;,&quot;before&quot;:&quot;等我&quot;,&quot;occurrence&quot;:2}</code>。新版扩展也会把旧预设返回的「重读」事件转换成 <code>[强调]</code>。</li>
+<li>实验台「只分析」可检查插入位置。用同一音色「原样朗读」带标签和去掉某个标签的两个版本，比较想表达的变化是否清楚、前后节奏是否自然。测试时保持音色和音效一致。</li>
+</ul>
+<p>Drama 3 预设会先通读<strong>当前回复全文</strong>，根据动作、关系、前后回应和人物知情程度判断说话方式。声量、语速分别判断，正常对白可以不加任何提示。</p>
+<p><a href="https://docs.fish.audio/features/text-to-speech/drama-3">Drama 3 官方说明</a>介绍了行内提示的用法，标签与台词可用不同语言。<a href="https://docs.fish.audio/developer-guide/core-features/emotions">Fish 的情绪控制指南</a>介绍了句首提示、局部事件和强度用法。使用 OpenRouter 时，建议选「自动适配」分开发送整句指令和局部标签。想把整句提示也放进台词时可选「行内方括号标签」。</p>
+<p>在「连接设置」选择模型后，可展开「查看发送示例」。同一个分析预设切换语音服务时，句中事件会随模型转换或省略，原始标注仍可在「改标签」查看。</p></article>
+<article id="filter"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>标签禁词</h1><p>在「设置 → 播放设置」（手机上显示「播放」）的「新回复处理」下方填写 <strong>标签禁词</strong>，用逗号、顿号或换行分隔，点「保存设置」后对本站所有角色卡生效。留空即可关闭。实验台试读分析结果时使用当前表单里的禁词。</p>
+<p>例如填入「笑、whisper」，开场语气「Whispering softly」和句内标签「[轻笑]」会在原位置显示浅红底，合成时整条移除。开场语气根据模型显示在句首或语气指令中，句内标签仍在对应的字词旁。英文忽略大小写。台词「笑一笑」和原文已有的方括号内容照常保留。手写的角色固定提示、实验台试读文本和指令不受影响。</p>
+<p>改禁词无需重新分析。对白记录和实验台保留原始标注，移除禁词即可恢复。新合成的缓存和收藏保留当时命中禁词的标签位置。旧缓存缺少位置信息时，需要原分析记录才能还原。回放已有音频不会改变声音。</p></article>
+<article id="regex"><div class="crumb"><a href="#home">使用指南</a> / 角色与声音</div><h1>正则替换</h1><p>在「设置 → 正则」点「新建规则」，选阶段后填写查找和替换内容。同一阶段的规则从上往下执行，可逐条启停、移动、删除。默认没有规则。规则由插件独立管理，同一酒馆站点的所有角色卡共用，不会写回聊天或改动酒馆自带的正则。点底部「保存设置」后聊天生效。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>查找</th>
+<th>替换为</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析前 · 楼层原文</td>
+<td><code>/&lt;think\b[^&gt;]*&gt;[\s\S]*?&lt;\/think&gt;/gi</code></td>
+<td>留空</td>
+<td>过滤思考块，也可点「去除思考块」直接添加</td>
+</tr>
+<tr>
+<td>返回后 · AI 正文</td>
+<td><code>/&quot;spoken&quot;\s*:/g</code></td>
+<td><code>&quot;text&quot;:</code></td>
+<td>在解析 JSON 前修正字段名。原文查看器仍保留修改前的响应</td>
+</tr>
+<tr>
+<td>合成前 · TTS 输入</td>
+<td><code>/(\d+)kg/gi</code></td>
+<td><code>$1公斤</code></td>
+<td>将 5KG 读作 5公斤，保留原来的虚线和分析结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>规则有语法错误时，输入框下会显示原因。点「测试该阶段」直接跳到下方的样本区。测试后可查看每条规则是否改变了文本，点相应编号可以回到规则。</p>
+<p>直接写表达式会全局替换。用 <code>/表达式/标志</code> 可指定 JavaScript 正则标志，例如 <code>/苹果/</code> 只改第一次，<code>/苹果/g</code> 改所有匹配项。替换框支持捕获组和实际换行。下方「本地测试」选择要测试的阶段，粘贴一段样本，点「测试替换」，不发送网络请求。建议先用短样本验证，避免在长回复上运行回溯过多的表达式。</p>
+<p>分析前只处理要提交的 <code>reply</code>，提示词数据层和空发预览会显示过滤结果。改动分析前或返回后规则后，对已有楼层点「处理回复」可按新规则分析。复杂改写或酒馆显示内容与原文差异过大时仍可能无法定位。只为修读音时，优先用合成前规则。它会作用于最终 <code>input</code>，包括行内标签、实验台和角色试听，独立的 <code>instructions</code> 不变。过滤为空的台词会在连播时跳过。</p></article>
+<article id="daily"><div class="crumb"><a href="#home">使用指南</a> / 阅读与播放</div><h1>日常使用</h1><p><img src="records.png" alt="核对分析结果与角色分配" /></p>
+<p>在「对白记录」可搜索台词、角色、别名与语气。「只看异常」会筛出未分配、未定位、被过滤或合成失败的台词。点播放旁的定位图标可以关闭面板并回到已标注的聊天原句，阅读线会暂停。「回到最新」只切换处理目标，不会立即调用 AI。</p>
+<ul>
+<li>自动分析按角色卡开关，默认开启。选择「分析后预合成」时，分析完成就排队合成。选择「播放时合成」时，手动点播、自动模式和阅读线都能触发合成。前两种模式需先配置 TTS 密钥和可用角色才会自动处理新回复。「仅分析」不需要语音连接。不会自动补跑整段历史、用户消息或开场白。</li>
+<li>「对白记录」可检查说话者、语气、事件标签与错误。选错角色时直接用下拉框调整，改成「跳过」会移除该句虚线。没有匹配角色的台词默认跳过。常规预合成模式下，重新指定角色也会触发合成。「只分析」的楼层改分配时不触发合成。</li>
+<li>楼层 ID 留空处理最新 AI 回复，填写数字可以处理指定楼层（从 0 开始）。「处理回复」按已保存的合成时机执行。「处理回复」和「只分析」优先复用缓存。「重新分析」会先显示目标楼层，确认后才会重新请求模型并覆盖该条手动分配。编辑、滑动切换历史版本后如无标记，可手动处理当前版本。</li>
+<li>黄色虚线表示合成中，红色表示失败，点红色虚线可重试。绿色高亮表示正在播放，黄色高亮表示暂停。「停止」会停止播放并取消本地待处理任务，已经提交的远程任务仍可能计费。</li>
+<li>连接信息在各卡之间共用。角色、别名、音色分配、是否自动分析和合成时机按本机当前酒馆站点及角色卡头像文件名保存。更换浏览器、站点或重命名卡文件后可能需要重新设置。隐藏悬浮按钮后从「扩展 → 对白声轨 → 打开设置」进入。</li>
+</ul></article>
+<article id="play"><div class="crumb"><a href="#home">使用指南</a> / 阅读与播放</div><h1>阅读线与播放控制</h1><p>分析 AI 有时会将两段被旁白隔开的台词合成一条。例如「等一下。」她回头看了我一眼。「我送你。」合成了“等一下。我送你。”。此时两处台词都有虚线，旁白不标记。点任一处会播放完整音频，播放时两处一起高亮。「对白记录」会显示“2 处原文共用音频”。两种模式按一句处理，后半段进入阅读区时不会重复朗读。</p>
+<p>插件优先查找连续原文，其次按顺序匹配两处或更多完整引语、独立行或无引号的完整句子。允许拼接处的标点和空白不同。如果 AI 改写了台词或只对上其中一部分，会保留「未定位到原文」，避免读错位置。</p>
+<p>点击台词不会显示焦点框或悬停提示。用键盘切换焦点时保留轮廓。点悬浮球可展开「自动模式」「阅读线」「自动合成」「手动合成」「设置」。拖动、长按、划选文字或点原文收起菜单时，不会触发点播。键盘聚焦悬浮球后可用方向键移动，按 Enter 或空格打开，用方向键选择，按 Esc 收起。<strong>切换阅读线和自动模式时，当前句子会原位读完。</strong> 下一句才按新模式决定是否播放。正在等下一句越线时切到自动，会直接接着读下一句。暂停后改选另一模式，会从已保存的位置继续。</p>
+<h3>暂停、试听和继续</h3>
+<ul>
+<li><strong>再点一次当前模式，或点正在朗读的那句话，即可暂停。</strong> 悬浮球显示暂停符号。两种模式都能在等下一句时手动暂停。</li>
+<li><strong>暂停时点任意对白只试听这一句</strong>，不会改变保存的进度。试听完仍保持暂停，再点正在试听的句子可提前停止试听。滚动聊天也不会解除暂停。</li>
+<li>点「继续自动」或「继续阅读」从原句的暂停位置继续。若暂停时一句已经读完，会接着等下一句。已开始的句子可继续读完。</li>
+<li><strong>等待下一句进入阅读区和手动暂停有区别。</strong> 等待时模式仍在运行，点区域内的对白会从那句开始顺读。手动暂停后点对白只读一句。</li>
+<li>点悬浮菜单中的「结束」可退出当前模式并清空进度。要同时取消后台待处理任务，点「设置 → 停止」。切换聊天、刷新页面或保存设置也会关闭两种模式。停止朗读不会删除已有音频缓存。</li>
+</ul>
+<h3>阅读线（蓝色）</h3>
+<p>悬浮球中心就是阅读位置。拖动时横线出现，松手后横线隐藏并保存位置。可在「播放设置」调节悬浮球大小（24～64 像素），也可单独关闭阅读线功能。</p>
+<ul>
+<li>阅读区是聊天窗口内、阅读线上方的可见区域。开启时从<strong>区域内最靠近阅读线的可播对白</strong>开始。长句只要有一部分进入区域，就能读完整句。</li>
+<li>读完后，蓝色实线标出停留的句子。下一句还在线下时保持等待，等它进入阅读区再继续。往上翻不会补读前面漏过的句子。合成期间退回线下的句子会等待。已经开读的句子即使回到线下也会读完。聊天窗口滚动到底时，按顺序读完范围内剩余的可播对白。短到无需滚动的聊天仍按阅读线判断。</li>
+<li>模式运行时点其他可读对白，立即从这句重新顺读，下一句仍要进入阅读区才会播放。例如，线上方有前三句，开启时只读第三句。点第一句会依次读到第三句，第四句越线后再读。</li>
+<li>默认从最新一条 AI 回复开始读。新回复开始分析或完成配音时，正在读的句子会继续播放。当前楼层还有符合阅读线条件的下一句时，先接着读，再转到最新回复。取消「阅读线只读最新一条 AI 回复」后，还能读其他已标注楼层。点范围外的对白可单句试听，保留原来的阅读进度。</li>
+</ul>
+<p><strong>自定义悬浮菜单</strong>　打开「播放设置 → 悬浮菜单」，可选一排或两排、勾选要显示的按钮、用上下箭头调整顺序。首次安装默认显示两排，第一排依次为「自动模式」「阅读线」「结束」，第二排依次为「手动合成」「自动合成」「设置」。默认显示按钮文字。取消勾选「显示按钮文字」即可切换为紧凑的纯图标布局，每个按钮的点按区域为 44 × 44 像素。预览与菜单使用相同的图标和布局。两排按钮会自动居中。播放时点暂停符号可暂停，暂停后点三角符号继续。确认排列后，点「保存设置」对所有角色卡生效。极窄屏幕会自动换行。要显示阅读线，还需在当前卡启用阅读线。</p>
+<p>「设置」始终保留。「结束」默认始终显示，可改为仅播放时显示。始终显示时，空闲时按钮保留红色并变暗，播放中和暂停时都可以结束。点「恢复默认」可重置菜单布局、显隐和顺序。</p>
+<p><strong>手动合成</strong>　自动合成开启时，这个按钮会变灰。关闭自动合成后，点「手动合成」直接处理当前聊天最新一条 AI 回复。尚未分析时先分析再合成，已有分析时沿用角色和标签。即使平时选择「仅分析」或「播放时合成」，本次也会直接合成，不改变之后的设置。</p>
+<p>最新回复已有部分或全部配音时，扩展会先询问。点「确认重新处理」会重新调用分析 AI 和 TTS，替换本楼的手动角色分配与标签，生成新批次。旧音频仍受缓存保留规则管理。点「取消」不会发起新请求。确认期间切换聊天、更换候选回复或收到更新的回复，原确认会失效。</p>
+<h3>悬浮菜单里的自动合成</h3>
+<p>点「自动合成」可立即切换当前角色卡的新回复处理方式。开启时会选中「自动分析」并切到「分析后预合成」，可能产生分析和语音费用。关闭后改为手动处理，已开始的任务和正在播放的音频会继续。想保留自动分析并按需生成声音，可在「播放设置」选择「播放时合成」。</p>
+<h3>自动模式（黄色）</h3>
+<ul>
+<li>没有播放进度时，从最新 AI 回复的第一句可播对白开始，按顺序逐句播放，不受阅读线限制。运行时点其他句会从该句重新连播。读完后保持开启，后续回复完成常规处理后会接着读。</li>
+<li>手动开启自动模式或点「配音最新回复」时，如果最新回复还没分析，会先询问是否分析。已有分析或正在分析时直接复用。两种模式都会跳过用户消息、未匹配音色、未定位或被正则过滤的对白。</li>
+<li>选择「仅分析」时，阅读线无法开启。手动启用自动模式可以听当前回复，后续仅分析的回复仍保持静默。对某楼点过「只分析」后，可以点「处理回复」恢复该楼的常规处理。</li>
+</ul>
+<h3>提示与重试</h3>
+<ul>
+<li>开始分析或配音时，屏幕顶部会弹出提示，无需关闭即可继续操作。悬浮球在处理中显示绿色动效，报错时短暂变红。开始朗读后自动模式为黄色，阅读线为蓝色。即使后台继续合成后面的台词，也会优先显示播放颜色。暂停时颜色变深。成功显示绿色对勾，报错显示红色感叹号，几秒后自动消失，无需点确认。预合成按楼层汇总，播放时合成按句提示。重播已缓存的音频不会重复提示配音成功。</li>
+<li>浏览器拦截自动播放或系统中断声音时，按提示点「继续自动」或「继续阅读」恢复。若已关闭两种模式，点原文只读所点的那句，不会自动开启模式。</li>
+<li>分析模型或 TTS 请求失败时，顶部提示会标明出错的环节和原因。连续相同的错误会合并计数。分析失败可在「对白记录」查看返回原文并重新处理，合成失败可点红色虚线重试。</li>
+</ul></article>
+<article id="performance"><div class="crumb"><a href="#home">使用指南</a> / 阅读与播放</div><h1>播放与性能</h1><ul>
+<li>快速切换句子会跳过队列中还没发送的旧点播。已交给服务商的请求仍可能计费。</li>
+<li>修改另一句的角色时，正在读的句子会继续播放。修改正在读的句子会暂停，继续时按新的配音从句首开始。</li>
+<li>系统打断播放时，已播放的进度会尽量保留。回到酒馆后，点「继续自动」或「继续阅读」即可。</li>
+<li>密钥无效、余额不足或请求受限时，本批次停止发起新的合成请求，已有缓存仍可播放。解决问题后可单句重试。单句音色或文本出错时仍会处理其他句。</li>
+<li>大段聊天只更新有变化的楼层，恢复历史标注时按需加载音频。合成期间复用缓存索引，实时调音减少重复解码。</li>
+</ul></article>
+<article id="responses"><div class="crumb"><a href="#home">使用指南</a> / 阅读与播放</div><h1>查看分析 AI 的返回原文</h1><ul>
+<li>聊天里已经分析过的楼层，打开「对白记录 → 分析 AI 返回原文」。有多个已处理楼层时，可从「查看已有记录」切换。查看、切换和复制都不会重新请求 AI 或触发合成。</li>
+<li>「实验台 → 只分析」「提示词 → 用示例实测」「连接设置 → 用示例测试分析」也会在各自页面显示原文。空发预览只组装请求，没有 AI 回复。</li>
+<li>原文保留解析前的文字、换行和代码围栏。即使 AI 只返回一段解释、拒答或半截 JSON，解析失败时也会自动展开。独立接口如报告输出达到上限或内容过滤，会在来源旁标注。接口没有返回正文时无法还原原文。</li>
+<li>成功分析的原文跟随该楼层的标注缓存，手动改说话者不会改动原文。旧版缓存只有处理结果，需要点「重新分析」才能获得一份新回复。失败记录只留在当前聊天的运行状态中，重新分析、重载或切换聊天前可先复制。复制失败时可直接选中文字。</li>
+</ul></article>
+<article id="archive"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>缓存、收藏与改句</h1><ul>
+<li>打开「缓存与收藏」（手机上点「缓存」）。「楼层配音」按聊天、楼层和分析批次筛选，重新分析会产生新批次。「单句合成」收纳单句点播、试听和来源不明的旧缓存。可搜索、单独播放或连播筛选出的音频。回放不请求合成，下载保存的是未加本地音效的原始配音。</li>
+<li>在「对白记录」或缓存里点「收藏」。已有配音会随台词一起保存。没有配音时可只存台词，之后补存配音，也可选「合成并收藏」，这会调用语音接口。</li>
+<li>「我的收藏」单独保存在当前浏览器的站点数据中，不受缓存保留规则影响。清空普通缓存不会删除收藏。点「移除」可仅移除音频或移除整条收藏。「清空收藏」会清除所有聊天的收藏，不受当前筛选限制。换设备前请下载重要配音，清除站点数据也会删除收藏。</li>
+<li>小幅改字时会尽量保留角色、语气、标签和未改句的音频。改过的台词下次播放或处理时才需要重新合成。新增对白、大幅改写或切换回复版本后，如有漏标可重新分析。</li>
+<li>在「对白记录」点「改标签」编辑开场语气和句内标签，保留原台词。应用修改本身无需请求模型。勾选「同时加入错题本」会按「错误标注 → 纠正标注」记录修改前后的读法，并附上角色和台词。每套预设只有一个错题本条目，新例追加在末尾，例子之间空一行。旧版多个条目自动合并，旧例没有保存原始错误，无法补回。点「保存设置」后，使用这套提示词的其他聊天也会把启用的示例发给分析模型，导出时可去掉错题。在「提示词 → 错题本」点选示例可定位到对应文字。删除选中的文字只移除这一例，删除整层会移除本预设的所有示例。</li>
+<li>点面板左上角的波形图标可以退出，有未保存的修改时会先询问。</li>
+</ul><p><a href="#cache">查看缓存保留范围、楼层示例与容量限制 →</a></p></article>
+<article id="cache"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>设置缓存保留范围</h1><p>在「缓存与收藏」顶部展开「缓存设置」，选择保留方式，填写数字后点「保存设置」。首次安装默认按最近条数保留 100 条，并勾选「刷新后保留回复、分析原文与配音」。关闭后只用本次会话的内存。保存后会清理超出范围的缓存，请先收藏重要配音。要一次清除全部普通缓存，请在同一处点「清空配音缓存」并确认。收藏和用量统计会保留。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>如何计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>按天数</td>
+<td>默认 7 天。从写入时开始计时，超过指定天数不再复用。</td>
+</tr>
+<tr>
+<td>按最近条数</td>
+<td>所有聊天合计，配音和分析分别计数。填 100 时，按写入顺序最多保留 100 条配音和 100 条分析。一楼的多段对白可能占多条配音名额。</td>
+</tr>
+<tr>
+<td>按楼层距离</td>
+<td>默认距离 20。每个聊天在打开或收到新回复时按最新 AI 回复的楼层号计算。最新回复为 #50 时，填 2 保留 #48 至 #50，填 0 仅保留 #50。没有楼层号的试听仍受容量限制。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>容量限制对所有模式都生效。</strong> 同一浏览器、同一酒馆站点下，所有角色卡和存档共用约 48 MiB 内存缓存和约 96 MiB 本机持久缓存。两者各自清理，不能相加作为持久存储额度。即使条数未满或楼层仍在范围内，容量不足时也会优先清理旧记录。重听被清理的片段可能重新计费。</p>
+<p>例如，同一张角色卡的存档 A 最新 AI 回复为 #100，存档 B 为 #50。选择按楼层距离保留 20 层，A 会保留 #80～#100，B 会保留 #30～#50。这里看楼层编号差，用户发言也占楼层。A 继续聊天不会改变 B 的楼层范围，但新音频仍会占用共享容量。重要片段请先收藏，并下载备份。</p></article>
+<article id="usage"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>TTS 用量统计</h1><p>打开「连接设置」，点右上角「用量统计」。选择生成时长、输入 token 或 UTF-8 字节卡片，再切换近 7 天、近 30 天或按月。每种颜色对应一个渠道与模型，点柱形查看当天或当月的明细，再点一次恢复汇总。窄屏可以左右滑动查看日期。点「返回连接」可继续编辑刚才的配置。</p>
+<ul>
+<li>按本机日历统计从 1.20.0 起成功取回的音频，包含角色试听、实验台和预合成。重复播放缓存不会增加用量。时长按原始音频计算，播放速度和收听次数不影响统计。无法读取的时长会标出次数。</li>
+<li>输入 token 默认采用服务返回的输入计数。未回传时单独显示缺失次数。勾选「加入本地估算」后，估算部分会加上约号，账单以服务商为准。UTF-8 字节数按最终发送的台词、标签和指令计算，排除请求头、JSON 结构、音色 ID 和密钥。</li>
+<li>同一酒馆站点的角色卡共用本机统计。只保存日期、渠道、模型、颜色和汇总数，清空配音缓存不会清除统计。近 30 天含今天，更早的每日数据自动并入对应月份，按月查看时也会合计尚未归档的日期。</li>
+</ul></article>
+<article id="privacy"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>数据与限制</h1><ul>
+<li>扩展给分析 AI 的请求包含标注规则、启用的错题示例、本卡的角色名和别名，以及<strong>当前楼层经分析前规则处理的回复文本</strong>。默认发送完整回复，可能包含被酒馆正则隐藏的内容。插件本身不附加玩家消息、其他楼层、世界书或卡片设定。主 AI 模式使用酒馆的聊天补全接口，如果装有改写请求的扩展，实际发出的内容还会受这些扩展影响。</li>
+<li>聊天中仅为已匹配页面正文并分配角色的对白请求语音。实验台会按所点按钮发送自行输入的文本或所选试读句。插件向所选语音服务发送该段台词、模型、音色及对应的语气控制信息。选择 OpenRouter 时请求由其路由至模型提供商。音频不会写回聊天记录。</li>
+<li>密钥默认在当前标签页的会话存储中，勾选「在本机记住密钥」后进入本地存储。二者都是明文，同源脚本可以读取，请只在可信的酒馆环境中使用。导出的扩展包不包含密钥。独立接口建议使用 HTTPS 或本机地址，避免通过不可信的 HTTP 网络传输。</li>
+<li>首次安装默认开启本机缓存。刷新后最多保留最近 100 条配音和 100 条分析。扩展会将原回复、成功分析的 AI 返回正文、标注与音频存入 IndexedDB。缓存按选定规则清理，内存上限约 48 MiB，本机存储上限约 96 MiB。达到容量上限时会优先清理旧记录。「清空配音缓存」可删除本机缓存。预设导出不包含 AI 返回正文。切换账号或共用设备前，建议清空缓存、收藏并移除密钥。</li>
+<li>独立 AI 的接口需允许浏览器从酒馆站点跨域访问。遇到连接失败，检查接口路径、跨域设置和 HTTPS 页面请求 HTTP 服务的限制。主 AI 无法生成时，检查酒馆版本与聊天补全配置。Latent 的 401 通常需要更新密钥，404 请检查音色是否已发布。504 带任务 ID 时会自动尝试取回原任务的音频。</li>
+<li>AI 的人物归属可能有误。插件只给普通聊天正文中能对回原文的对白加虚线，跳过代码块、链接、折叠内容和内嵌网页。被复杂正则重写的台词可能显示「未定位到原文」。浏览器拦截单句点播时，等合成完成后再点一次虚线。</li>
+</ul></article>
+<article id="faq"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>常见问题</h1><details><summary>通过 GitHub 安装后怎么更新？</summary><p>打开酒馆的「扩展 → 管理扩展程序」，等版本检查完成，点击「对白声轨」旁的更新按钮，然后刷新页面。手动安装的用户请下载新版 ZIP 覆盖原目录。<a href="#upgrade">查看安装与升级说明</a></p></details><details>
+<summary>为什么能分析，却没有声音或虚线？</summary>
+<p>先在「对白记录」检查是否显示「待分配」或「未定位」。前者需要核对角色名、别名和音色，后者需检查原文是否被正则或排版改写。代码块、链接和折叠内容会被跳过。点「只分析」不会预合成。浏览器拦截播放时，等合成完成后再点一次原句。</p>
+</details>
+<details>
+<summary>为什么换一张卡，之前的配音就找不到了？</summary>
+<p>默认的最近 100 条由所有聊天共享，配音和分析各计 100 条。常切换聊天可改用「按楼层距离」。三种策略都受全局容量上限约束。重要片段请先收藏并下载。<a href="#cache">查看例子</a></p>
+</details>
+<details>
+<summary>如何避免重复扣费？</summary>
+<p>只启用一份扩展。优先在「缓存与收藏」回放已有音频。更换音色、修改台词或重做配音可能触发新请求。停止可以取消本地任务，远端已经受理的请求仍可能计费。出现超时先检查服务商记录。</p>
+</details>
+<details>
+<summary>Fish 登录失败，或担心扣到 API 余额？</summary>
+<p>使用 HTTPS 或本机 localhost，允许授权弹窗。选择「Fish Audio · 网页订阅」后检查登录团队。不要把网页订阅和开发者 API 混用。报价来源不明时可取消，核对团队额度后再试。<a href="#fish">授权与费用说明</a></p>
+</details>
+<details>
+<summary>隐藏了悬浮球，或找不到插件入口？</summary>
+<p>在酒馆「扩展 → 对白声轨 → 打开设置」重新打开。没有这个入口时，检查扩展是否启用、文件夹是否套了两层、是否安装到了当前用户目录，再刷新页面。</p>
+</details>
+<h2>数据和问题反馈</h2>
+<p>分析模型会收到启用的提示词、角色名和别名、待分析的回复以及启用的纠错示例。回复可能包含界面隐藏的文字。语音服务会收到台词、音色及语气等参数。<a href="#privacy">数据与限制</a></p>
+<p>密钥默认保存在当前标签页的会话存储中。启用「在本机记住密钥」后会明文保存在浏览器本地，同源脚本可读取。只在可信酒馆环境使用。</p>
+<p><a href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track/issues">反馈问题</a>时请写明插件和酒馆版本、设备与浏览器、服务及模型、复现步骤和脱敏报错。请用虚构台词举例，不要上传密钥、登录令牌、完整请求或私人聊天记录。</p></article>
+<article id="changes"><div class="crumb"><a href="#home">使用指南</a> / 数据与帮助</div><h1>更新日志</h1><h2>1.24.2 · Drama 3 中文标注更新</h2>
+<ul>
+<li>更新「语境与对白」「输出格式」两层提示，细化情绪强度、说话人、语速、重音和句中转折规则。</li>
+<li>默认启用一组含八段对白的示例，可在「提示词」同时关闭「示例原文」和「示例标注」以减少输入量。</li>
+<li>移除内置英文标签预设。新的 Drama 3 连接默认使用中文，旧版未修改的英文预设自动切到中文。手动编辑过的英文预设转为自建预设。</li>
+<li>已编辑的内置中文预设保留原有内容。要采用新版，可先复制备份，再恢复默认并保存。旧对白需重新分析。</li>
+</ul>
+<h2>1.24.1 · SillyTavern 独立扩展首次公开发布</h2>
+<p>沿用对白声轨的版本号。仓库只分发独立扩展。</p>
+<ul>
+<li>直接接入酒馆的聊天补全、消息事件和角色聊天。在扩展面板提供「打开设置」和「配音最新回复」。</li>
+<li>支持多人对白识别、别名匹配、逐句改角色、改语气标签和原文点播。</li>
+<li>提供阅读线、自动模式、手动合成和播放时合成。可以在实验台试读，按角色调整音效。</li>
+<li>支持多套分析与语音配置。OpenRouter 的 Drama 3 自动适配可将整句语气放入独立指令，局部标签留在台词中。</li>
+<li>按天数、最近条数或楼层距离管理本机缓存。收藏单独保存。</li>
+</ul>
+<p><strong>迁移提醒</strong>　先停用同名旧脚本。同一浏览器和酒馆地址可沿用原有本机数据。仅保存在标签页中的密钥和 Fish 授权可能需要重新设置。</p>
+<p><strong>验证范围</strong>　在隔离的 SillyTavern 1.20.1 中检查过扩展加载、角色消息筛选、缓存点播、重新启用和任务取消。测试模拟了模型与语音服务响应，实际可用性取决于网络、服务权限和模型。</p>
+</article>
+
+<div class="bottom"></div>
+<footer class="foot"><span>对白声轨 · v1.24.2</span><a href="https://github.com/WUDONG555/SillyTavern-Dialogue-Track/issues" target="_blank" rel="noopener">反馈问题 ↗</a><a href="#changes">更新日志</a></footer>
+</main></div>
+<button id="topBtn" aria-label="回到顶部" hidden><i data-i="up"></i></button>
+<dialog id="search" aria-label="搜索教程"><div class="row"><i data-i="search"></i><input type="search" placeholder="搜索章节、功能或常见问题" aria-label="搜索关键字" autocomplete="off"><button>关闭</button></div><div id="hits" aria-live="polite"></div></dialog>
+<dialog id="lightbox" aria-label="查看大图"><div class="row"><span></span><button class="tool" aria-label="关闭图片"><i data-i="x"></i></button></div><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const icons={
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ mic:'M9 5a3 3 0 016 0v7a3 3 0 01-6 0ZM5 10v2a7 7 0 0014 0v-2M12 19v3',
+ layers:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+ panel:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M9 4v16',
+ plug:'M8 3v5m8-5v5M5 8h14v3a7 7 0 01-14 0zM12 18v4',
+ cloud:'M7 19a5 5 0 01-1-10 7 7 0 0113 2 4 4 0 01-1 8z',
+ fish:'M2 6l5 6-5 6V6zM7 12Q14 1 22 12q-8 11-15 0M17 11v1M10 8l1-4 4 2',
+ network:'M4 10h5v5H4zM15 3h5v5h-5zM15 16h5v5h-5zM9 12.5h3V5.5h3M12 12v6.5h3',
+ wave:'M2 10v4m4-7v10m4-15v20m4-16v12m4-9v6m4-5v4',
+ users:'M5 8a4 4 0 108 0 4 4 0 10-8 0M2 21v-1q0-5 7-5t7 5v1M16 4a4 4 0 010 8m2 3q4 1 4 6',
+ sliders:'M5 4v9m0 4v3m7-16v2m0 4v10m7-16v7m0 4v5M3 13h4v4H3zM10 6h4v4h-4zM17 11h4v4h-4z',
+ lab:'M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3m-6 11h8',
+ text:'M4 5h16M4 10h16M4 15h12M4 20h8',
+ ban:'M3 12a9 9 0 1018 0 9 9 0 10-18 0M6 6l12 12',
+ code:'M7 7l-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
+ message:'M3 6q0-2 2-2h14q2 0 2 2v10q0 2-2 2H9l-6 4ZM7 9h10M7 13h6',
+ play:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M10 8l6 4-6 4z',
+ gauge:'M3 18a10 10 0 1118 0zM12 14l5-6',
+ file:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
+ box:'M3 4h18v4H3zM5 8v12h14V8m-9 4h4',
+ clock:'M3 12a9 9 0 1018 0 9 9 0 10-18 0M12 7v5l4 2',
+ chart:'M4 4v16h16M9 16v-5m5 5V4m5 12V8',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3m-4 5v2',
+ help:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M9 9a3 3 0 115 2l-2 2v1m0 3v.2',
+ history:'M3 5v5h5M3 10a9 9 0 11.5 6M12 7v5l4 2',
+ menu:'M3 6h18M3 12h18M3 18h18',
+ search:'M3 10.5a7.5 7.5 0 1015 0 7.5 7.5 0 10-15 0M16 16l5 5',
+ moon:'M21 14A9 9 0 1110 3a8 8 0 0011 11Z',
+ sun:'M7 12a5 5 0 1010 0 5 5 0 10-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
+ github:'M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.2-1.4-1-2 3-.3 6-1.4 6-6 0-1.3-.4-2.5-1.4-3.3.3-1 .3-2 0-3.2-1.3 0-2.8.9-3.7 1.5a14 14 0 00-6 0C8 3.3 6.6 2.5 5.4 2.5c-.4 1.2-.4 2.4 0 3.2A5 5 0 004 9c0 4.6 3 5.7 6 6-.6.5-1 1-1 2v2',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7',up:'M5 12l7-7 7 7M12 5v15',
+ rocket:'M9 15q-2-2-3-4 5-9 15-9 0 10-9 16zM6 11H2l3-5h5m2 12v4l5-3v-5M6 16q-3 0-4 6 6-1 6-4M13 8a1.5 1.5 0 103 0 1.5 1.5 0 10-3 0',
+ copy:'M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2M3 16V5q0-2 2-2h11',
+ info:'M2 12a10 10 0 1020 0 10 10 0 10-20 0M12 11v6m0-10v.3',x:'M6 6l12 12M6 18 18 6'}
+const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[id]+'"/></svg>'
+all('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
+let bars=''
+for(let j=0;j<70;j++){
+ const x=j*7,h=2+(.36+.64*Math.cos(j*1.21)**2)*(42*Math.exp(-(((x-105)/38)**2))+55*Math.exp(-(((x-396)/29)**2))+17*Math.sin(j*.31)**2)
+ bars+='M'+x+' '+(111-h)+'v'+2*h
+}
+$('#audio-bars').innerHTML='<path d="'+bars+'"/>'
+function theme(mode){
+ document.documentElement.dataset.mode=mode
+ $('#theme i').innerHTML=icon(mode==='dark'?'sun':'moon')
+ $('#theme').title=mode==='dark'?'切换到浅色':'切换到深色'
+}
+theme(document.documentElement.dataset.mode||'light')
+$('#theme').onclick=()=>{theme(document.documentElement.dataset.mode==='dark'?'light':'dark');try{localStorage.setItem('dt-guide-theme',document.documentElement.dataset.mode)}catch{}}
+const drawer=open=>{
+ document.body.classList.toggle('drawer',open)
+ $('#menu').setAttribute('aria-expanded',open)
+ $('#menu').setAttribute('aria-label',open?'关闭目录':'展开目录')
+ if(open)showCurrent()
+}
+$('#menu').onclick=()=>drawer(!document.body.classList.contains('drawer'))
+$('#shade').onclick=()=>drawer(false)
+matchMedia('(max-width:960px)').addEventListener('change',()=>drawer(false))
+let copyTimer
+$('#copy').onclick=async function(){
+ const code=$('#url')
+ try{await navigator.clipboard.writeText(code.textContent);this.textContent='已复制 ✓'}
+ catch{getSelection().selectAllChildren(code);this.textContent='请手动复制'}
+ clearTimeout(copyTimer);copyTimer=setTimeout(()=>this.innerHTML='<i>'+icon('copy')+'</i>复制地址',2400)
+}
+const light=$('#lightbox'),photo=$('#lightbox img'),search=$('#search'),query=$('#search input'),hits=$('#hits')
+all('article img').forEach(img=>{
+ const btn=document.createElement('button')
+ btn.className='shot';img.loading='lazy';img.before(btn);btn.append(img,img.alt+' · 点击放大')
+ btn.onclick=()=>{photo.src=img.src;photo.alt=img.alt;photo.className='';$('#lightbox span').textContent=img.alt;light.showModal()}
+})
+photo.onclick=()=>photo.classList.toggle('big')
+for(const d of [light,search]){
+ d.querySelector('button').onclick=()=>d.close()
+ d.onclick=e=>{if(e.target===d)d.close()}
+}
+const nav=all('nav a'),chapters=all('article'),titleOf=a=>a.querySelector('h1').textContent
+const content=[]
+chapters.forEach((article,i)=>{
+ const caption=titleOf(article),head=(nav[i].textContent+' '+caption).replaceAll(' ',' ')
+ if(nav[i].hash!=='#'+article.id)throw Error('目录顺序不匹配')
+ content.push({head,caption,target:article.id,body:head,weight:4,excerpt:article.querySelector('p')?.textContent||caption})
+ article.querySelectorAll('h2,h3,h4,p,summary,li,tr,.notice,.copy').forEach((node,n)=>{
+   if(node.querySelector('li, p')||!node.textContent.trim())return
+   if(!node.id)node.id=article.id+'-'+n
+   const body=node.textContent.trim()
+   content.push({caption,target:node.id,body,weight:node.matches('p,li,tr')?0:2})
+ })
+})
+function showCurrent(){
+ const a=$('nav [aria-current]'),box=$('aside')
+ if(!a)return
+ const top=a.offsetTop-box.scrollTop
+ if(top<10||top>box.clientHeight-48)box.scrollTop=a.offsetTop-box.clientHeight/2
+}
+function route(){
+ drawer(false)
+ if(search.open)search.close()
+ if(light.open)light.close()
+ const el=document.getElementById(location.hash.slice(1)),article=el?.closest('article')||$('#home')
+ const i=chapters.indexOf(article)
+ chapters.forEach(c=>c.classList.toggle('current',c===article))
+ nav.forEach(a=>a.removeAttribute('aria-current'))
+ nav[i].setAttribute('aria-current','page');showCurrent()
+ document.title=titleOf(article)+(i?' · 对白声轨使用手册':' · SillyTavern 多角色配音')
+ const step=(link,prev)=>link?'<a href="'+link.hash+'">'+(prev?'<i>'+icon('left')+'</i>':'')+link.textContent+(prev?'':'<i>'+icon('right')+'</i>')+'</a>':''
+ $('.bottom').innerHTML=step(nav[i-1],true)+step(nav[i+1],false)
+ if(el&&el!==article&&el.closest('article')){
+   const details=el.closest('details')
+   if(details)details.open=true
+   el.scrollIntoView({block:'start'})
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{backgroundColor:'var(--tint)'},{backgroundColor:'transparent'}],1600)
+ }else window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route)
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}})
+$('#topBtn').onclick=()=>window.scrollTo(0,0)
+window.addEventListener('scroll',()=>$('#topBtn').hidden=scrollY<400,{passive:true})
+route()
+let selected=0
+function addText(el,str,q){
+ const at=q?str.toLowerCase().indexOf(q):-1
+ if(at<0){el.textContent=str;return}
+ const mark=document.createElement('mark')
+ mark.textContent=str.slice(at,at+q.length)
+ el.append(str.slice(0,at),mark,str.slice(at+q.length))
+}
+function renderSearch(){
+ const q=query.value.trim().toLowerCase()
+ const rows=q?content.filter(r=>r.body.toLowerCase().includes(q)).sort((a,b)=>b.weight-a.weight):
+ ['start','fish','roles','drama','cache','faq'].map(k=>content.find(r=>r.target===k))
+ hits.replaceChildren();selected=0
+ const t=document.createElement('p');t.className='info'
+ t.textContent=q?(rows.length?'找到 '+rows.length+' 条结果':'没有匹配内容，试试「音色」「缓存」或「登录」。'):'常用章节'
+ hits.append(t)
+ for(const row of rows){
+  const a=document.createElement('a'),strong=document.createElement('strong'),p=document.createElement('p')
+  a.href='#'+row.target
+  addText(strong,row.caption,q)
+  const body=row.excerpt||row.body, start=Math.max(0,body.toLowerCase().indexOf(q)-28)
+  addText(p,(start?'…':'')+body.slice(start,start+88)+(body.length>start+88?'…':''),q)
+  a.append(strong,p);hits.append(a)
+ }
+ hits.querySelector('a')?.classList.add('selected');hits.scrollTop=0
+}
+function openSearch(){
+ drawer(false);query.value='';renderSearch();search.showModal();query.focus()
+}
+$('.openSearch').onclick=openSearch
+if(navigator.platform.includes('Mac'))$('kbd').textContent='⌘ K'
+query.oninput=renderSearch
+query.onkeydown=e=>{
+ if(e.isComposing)return
+ const links=all('#hits a');if(!links.length)return
+ if(e.key==='Enter'){e.preventDefault();links[selected].click()}
+ if(['ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();links[selected].classList.remove('selected')
+  selected=(selected+(e.key==='ArrowDown'?1:-1)+links.length)%links.length
+  links[selected].classList.add('selected');links[selected].scrollIntoView({block:'nearest'})
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')drawer(false)
+ if(!light.open&&!search.open&&((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||e.key==='/')){e.preventDefault();openSearch()}
+})
+</script>
+</body></html>

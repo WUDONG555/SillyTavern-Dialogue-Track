@@ -4,7 +4,7 @@
 
 一张卡里有多人说话？给每个人选好音色，点聊天原文中带虚线的台词，就能听到对应角色的声音。想接着听，打开自动模式；想按自己的速度看，拖动阅读线。
 
-[安装](#install) · [完整教程](GUIDE.md) · [缓存规则](GUIDE.md#cache) · [常见问题](#faq) · [更新日志](CHANGELOG.md) · [下载独立版](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases/latest)
+**[在线使用手册 ↗](https://wudong555.github.io/SillyTavern-Dialogue-Track/)** · [安装](#install) · [仓库版教程](GUIDE.md) · [缓存规则](GUIDE.md#cache) · [常见问题](#faq) · [更新日志](CHANGELOG.md) · [下载独立版](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases/latest)
 
 ![对白记录示例，逐句核对角色、语气，播放或收藏台词](records.png)
 
