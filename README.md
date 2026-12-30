@@ -1,6 +1,6 @@
-# 对白声轨 · Dialogue Track
+# 对白线 · Dialogue Line
 
-**SillyTavern 独立扩展 · 多角色中文配音 · v1.24.2**
+**SillyTavern 独立扩展 · 多角色中文配音 · v1.24.3**
 
 一张卡里有多人说话？给每个人选好音色，点聊天原文中带虚线的台词，就能听到对应角色的声音。想接着听，打开自动模式；想按自己的速度看，拖动阅读线。
 
@@ -12,10 +12,12 @@
 
 ## 安装与更新
 
-无需酒馆助手、Extras 或额外的服务器插件。若用过脚本版，请先停用旧的「对白声轨」，避免重复调用。
+**「对白声轨」从 v1.24.3 起更名为「对白线」。** 仓库地址和安装目录不变。已安装的用户直接更新即可，无需卸载或重新配置。
+
+无需酒馆助手、Extras 或额外的服务器插件。若用过脚本版，请先停用助手里的旧脚本，避免重复调用。
 
 1. 打开 SillyTavern 的 **扩展 → 安装扩展**，粘贴下方地址并安装。
-2. 刷新酒馆，打开一个角色聊天，在 **扩展 → 对白声轨 → 打开设置** 进入面板。也可以点波形悬浮球。
+2. 刷新酒馆，打开一个角色聊天，在 **扩展 → 对白线 → 打开设置** 进入面板。也可以点波形悬浮球。
 3. 后续在扩展管理里检查更新。手机访问同一台酒馆时，刷新页面即可加载扩展，浏览器本地设置需要另行配置。
 
 ```text
@@ -25,7 +27,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 <details>
 <summary>手动安装、覆盖升级或卸载</summary>
 
-从 [Releases](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases) 下载附件 `dialogue-track-1.24.2.zip`。把解压后的 `dialogue-track` 整个文件夹放入酒馆的 `data/default-user/extensions/`。多用户环境请将 `default-user` 换成自己的用户目录。全用户安装可改用 `public/scripts/extensions/third-party/`。只选一个位置。
+从 [Releases](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases) 下载附件 `dialogue-track-1.24.3.zip`。把解压后的 `dialogue-track` 整个文件夹放入酒馆的 `data/default-user/extensions/`。多用户环境请将 `default-user` 换成自己的用户目录。全用户安装可改用 `public/scripts/extensions/third-party/`。只选一个位置。
 
 检查 `dialogue-track/manifest.json` 和 `dialogue-track/index.js` 是否同级，刷新酒馆。手动升级时覆盖原目录，不要同时安装仓库版和手动版。卸载时移除扩展并刷新。浏览器数据会保留，如需清除请先在面板中清理缓存、收藏、连接密钥和 Fish 登录。
 
@@ -50,7 +52,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 | 目标 | 操作 |
 | --- | --- |
 | 边看边听 | 在悬浮菜单开启蓝色「阅读线」，拖到正在看的位置。[播放控制](GUIDE.md#play) |
-| 连续听最新回复 | 开启黄色「自动模式」，点原文可跳转。要减少自动请求，先了解[合成时机](GUIDE.md#modes) |
+| 逐句连播 | 开启黄色「自动模式」接着听当前点播。取消「只读最新一条 AI 回复」后，也能从画面内第一句开始。要减少自动请求，先了解[合成时机](GUIDE.md#modes) |
 | 试试同一句的不同读法 | 在实验台比较原声和语气标签，或给不同角色设置独立音效。[试听](GUIDE.md#lab) · [音效](GUIDE.md#effects) |
 | 保存喜欢的片段 | 「缓存与收藏」可检索、回放、下载。收藏独立于普通缓存。[保留范围](GUIDE.md#cache) |
 
@@ -109,7 +111,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 <details>
 <summary>隐藏了悬浮球，或找不到插件入口？</summary>
 
-在酒馆「扩展 → 对白声轨 → 打开设置」重新打开。没有这个入口时，检查扩展是否启用、文件夹是否套了两层、是否安装到了当前用户目录，再刷新页面。
+在酒馆「扩展 → 对白线 → 打开设置」重新打开。没有这个入口时，检查扩展是否启用、文件夹是否套了两层、是否安装到了当前用户目录，再刷新页面。
 
 </details>
 
