@@ -1,4 +1,6 @@
-# 对白线 1.24.3 · 独立扩展使用手册
+# 对白线使用手册（旧版）
+
+> **本页保留 v1.24.3 的说明，已停止更新。** 最新操作和功能说明请查看[在线使用手册](https://wudong555.github.io/SillyTavern-Dialogue-Track/)。
 
 [返回首页](README.md) · [常见问题](README.md#faq) · [更新日志](CHANGELOG.md)
 

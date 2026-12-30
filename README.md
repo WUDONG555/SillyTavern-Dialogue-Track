@@ -4,7 +4,7 @@
 
 一张卡里有多人说话？给每个人选好音色，点聊天原文中带虚线的台词，就能听到对应角色的声音。想接着听，打开自动模式；想按自己的速度看，拖动阅读线。
 
-**[在线使用手册 ↗](https://wudong555.github.io/SillyTavern-Dialogue-Track/)** · [安装](#install) · [仓库版教程](GUIDE.md) · [缓存规则](GUIDE.md#cache) · [常见问题](#faq) · [更新日志](CHANGELOG.md) · [下载独立版](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases/latest)
+**[在线使用手册 ↗](https://wudong555.github.io/SillyTavern-Dialogue-Track/)** · [安装](#install) · [缓存规则](https://wudong555.github.io/SillyTavern-Dialogue-Track/#cache) · [常见问题](#faq) · [更新日志](CHANGELOG.md) · [下载独立版](https://github.com/WUDONG555/SillyTavern-Dialogue-Track/releases/latest) · [旧版教程](GUIDE.md)（已停止更新）
 
 ![对白记录示例，逐句核对角色、语气，播放或收藏台词](records.png)
 
@@ -45,16 +45,16 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 | 3 · 检查对白 | 「对白记录」留空楼层，点「只分析」 | 核对说话者和原句。认错人时直接改下拉框 |
 | 4 · 听一句 | 点「处理回复」，再点聊天中带虚线的台词 | 未开连播时，再点同一句即可停止 |
 
-**Drama 3 升级提示**　内置中文预设默认附带八段对白示例，原内置英文预设已移除。若改过中文预设，先复制留底，再点「恢复默认」并保存。详见[提示词与升级说明](GUIDE.md#drama-3-表演提示)。
+**Drama 3 升级提示**　内置中文预设默认附带八段对白示例，原内置英文预设已移除。若改过中文预设，先复制留底，再点「恢复默认」并保存。详见[提示词与升级说明](https://wudong555.github.io/SillyTavern-Dialogue-Track/#drama)。
 
 ## 你想怎么听？
 
 | 目标 | 操作 |
 | --- | --- |
-| 边看边听 | 在悬浮菜单开启蓝色「阅读线」，拖到正在看的位置。[播放控制](GUIDE.md#play) |
-| 逐句连播 | 开启黄色「自动模式」接着听当前点播。取消「只读最新一条 AI 回复」后，也能从画面内第一句开始。要减少自动请求，先了解[合成时机](GUIDE.md#modes) |
-| 试试同一句的不同读法 | 在实验台比较原声和语气标签，或给不同角色设置独立音效。[试听](GUIDE.md#lab) · [音效](GUIDE.md#effects) |
-| 保存喜欢的片段 | 「缓存与收藏」可检索、回放、下载。收藏独立于普通缓存。[保留范围](GUIDE.md#cache) |
+| 边看边听 | 在悬浮菜单开启蓝色「阅读线」，拖到正在看的位置。[播放控制](https://wudong555.github.io/SillyTavern-Dialogue-Track/#play) |
+| 逐句连播 | 开启黄色「自动模式」接着听当前点播。取消「只读最新一条 AI 回复」后，也能从画面内第一句开始。要减少自动请求，先了解[合成时机](https://wudong555.github.io/SillyTavern-Dialogue-Track/#modes) |
+| 试试同一句的不同读法 | 在实验台比较原声和语气标签，或给不同角色设置独立音效。[试听](https://wudong555.github.io/SillyTavern-Dialogue-Track/#lab) · [音效](https://wudong555.github.io/SillyTavern-Dialogue-Track/#effects) |
+| 保存喜欢的片段 | 「缓存与收藏」可检索、回放、下载。收藏独立于普通缓存。[保留范围](https://wudong555.github.io/SillyTavern-Dialogue-Track/#cache) |
 
 <details>
 <summary>查看角色配音、手机实验台和音效面板</summary>
@@ -69,9 +69,9 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 
 | 连接方式 | 选用提示 |
 | --- | --- |
-| [Fish Audio 网页订阅](GUIDE.md#fish) / Fish Audio API | 分别使用账号授权或开发者密钥。使用前确认团队、席位和报价 |
-| Latent Audio / [OpenRouter](GUIDE.md#router) | 根据服务填写音色短名或 ID。Drama 3 的语气发送方式取决于连接渠道 |
-| MiniMax 国内及国际、ElevenLabs、小米 MiMo、豆包语音、硅基流动 | [查看各平台音色和模型栏填写方式](GUIDE.md#providers) |
+| [Fish Audio 网页订阅](https://wudong555.github.io/SillyTavern-Dialogue-Track/#fish) / Fish Audio API | 分别使用账号授权或开发者密钥。使用前确认团队、席位和报价 |
+| Latent Audio / [OpenRouter](https://wudong555.github.io/SillyTavern-Dialogue-Track/#router) | 根据服务填写音色短名或 ID。Drama 3 的语气发送方式取决于连接渠道 |
+| MiniMax 国内及国际、ElevenLabs、小米 MiMo、豆包语音、硅基流动 | [查看各平台音色和模型栏填写方式](https://wudong555.github.io/SillyTavern-Dialogue-Track/#providers) |
 | OpenAI 兼容语音 | 需支持返回音频的 `/audio/speech` 接口。可配置本机服务 |
 
 模型可用性、音色权限和费用以服务商为准。插件不附带密钥、订阅或音色素材。
@@ -90,7 +90,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 <details>
 <summary>为什么换一张卡，之前的配音就找不到了？</summary>
 
-默认的最近 100 条由所有聊天共享，配音和分析各计 100 条。常切换聊天可改用「按楼层距离」。三种策略都受全局容量上限约束。重要片段请先收藏并下载。[查看例子](GUIDE.md#cache)
+默认的最近 100 条由所有聊天共享，配音和分析各计 100 条。常切换聊天可改用「按楼层距离」。三种策略都受全局容量上限约束。重要片段请先收藏并下载。[查看例子](https://wudong555.github.io/SillyTavern-Dialogue-Track/#cache)
 
 </details>
 
@@ -104,7 +104,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 <details>
 <summary>Fish 登录失败，或担心扣到 API 余额？</summary>
 
-使用 HTTPS 或本机 localhost，允许授权弹窗。选择「Fish Audio · 网页订阅」后检查登录团队。不要把网页订阅和开发者 API 混用。报价来源不明时可取消，核对团队额度后再试。[授权与费用说明](GUIDE.md#fish)
+使用 HTTPS 或本机 localhost，允许授权弹窗。选择「Fish Audio · 网页订阅」后检查登录团队。不要把网页订阅和开发者 API 混用。报价来源不明时可取消，核对团队额度后再试。[授权与费用说明](https://wudong555.github.io/SillyTavern-Dialogue-Track/#fish)
 
 </details>
 
@@ -117,7 +117,7 @@ https://github.com/WUDONG555/SillyTavern-Dialogue-Track
 
 ## 数据和问题反馈
 
-分析模型会收到启用的提示词、角色名和别名、待分析的回复以及启用的纠错示例。回复可能包含界面隐藏的文字。语音服务会收到台词、音色及语气等参数。[数据与限制](GUIDE.md#privacy)
+分析模型会收到启用的提示词、角色名和别名、待分析的回复以及启用的纠错示例。回复可能包含界面隐藏的文字。语音服务会收到台词、音色及语气等参数。[数据与限制](https://wudong555.github.io/SillyTavern-Dialogue-Track/#privacy)
 
 密钥默认保存在当前标签页的会话存储中。启用「在本机记住密钥」后会明文保存在浏览器本地，同源脚本可读取。只在可信酒馆环境使用。
 
